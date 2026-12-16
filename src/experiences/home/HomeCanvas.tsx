@@ -1,4 +1,5 @@
 'use client';
+import {Bloom,EffectComposer} from '@react-three/postprocessing';
 import {Canvas,useFrame} from '@react-three/fiber';
 import {useMemo,useEffect,useRef} from 'react';
 import type {MutableRefObject} from 'react';
@@ -19,4 +20,4 @@ function Particles({progress,count}:{progress:Progress,count:number}){
  useEffect(()=>{const move=(e:PointerEvent)=>{material.uniforms.pointer.value.set((e.clientX/window.innerWidth-.5)*6,(.5-e.clientY/window.innerHeight)*5)};const leave=()=>material.uniforms.pointer.value.set(99,99);window.addEventListener('pointermove',move);document.addEventListener('pointerleave',leave);return()=>{window.removeEventListener('pointermove',move);document.removeEventListener('pointerleave',leave)}},[material]);
  return <points ref={mesh} geometry={geometry} material={material} frustumCulled={false}/>;
 }
-export default function HomeCanvas({progress,mobile,paused}:{progress:Progress,mobile:boolean,paused:boolean}){return <Canvas camera={{position:[0,0,7.5],fov:48}} dpr={[1,mobile?1:1.5]} frameloop={paused?'never':'always'} gl={{alpha:true,antialias:true,powerPreference:'high-performance'}} fallback={null}><Particles progress={progress} count={mobile?3500:12000}/><CinematicObjects progress={progress} mobile={mobile}/></Canvas>}
+export default function HomeCanvas({progress,mobile,paused}:{progress:Progress,mobile:boolean,paused:boolean}){return <Canvas camera={{position:[0,0,7.5],fov:48}} dpr={[1,mobile?1:1.5]} frameloop={paused?'never':'always'} gl={{alpha:true,antialias:false,powerPreference:'high-performance'}} fallback={null}><Particles progress={progress} count={mobile?3500:12000}/><CinematicObjects progress={progress} mobile={mobile}/><EffectComposer multisampling={0}><Bloom intensity={mobile?.55:.85} luminanceThreshold={1.1} luminanceSmoothing={.35} mipmapBlur/></EffectComposer></Canvas>}
