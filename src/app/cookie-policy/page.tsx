@@ -1,0 +1,1 @@
+export default function Page(){return <section className="section"><h1>Cookie policy</h1><p>This build does not implement advertising or analytics tracking. Review deployed integrations before publication.</p></section>}

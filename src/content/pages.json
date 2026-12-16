@@ -1,0 +1,569 @@
+[
+  {
+    "title": "Home",
+    "path": "/",
+    "group": "Home",
+    "summary": "Explore the BiTFORGE home ecosystem.",
+    "scene": 1
+  },
+  {
+    "title": "Future Vision",
+    "path": "/future-vision",
+    "group": "Home",
+    "summary": "Explore a future in which connected infrastructure, intelligent software and secure systems work together to expand digital opportunity.",
+    "scene": 2
+  },
+  {
+    "title": "Innovation Lab",
+    "path": "/innovation-lab",
+    "group": "Home",
+    "summary": "A proposed space for experimentation, prototyping and evaluating emerging technologies before deployment.",
+    "scene": 3
+  },
+  {
+    "title": "Leadership Message",
+    "path": "/leadership-message",
+    "group": "Home",
+    "summary": "Our guiding principle is to build technology deliberately, bit by bit, with reliability and long-term value in mind.",
+    "scene": 4
+  },
+  {
+    "title": "Company",
+    "path": "/company",
+    "group": "Company",
+    "summary": "Explore the BiTFORGE company ecosystem.",
+    "scene": 5
+  },
+  {
+    "title": "About BiTFORGE",
+    "path": "/company/about",
+    "group": "Company",
+    "summary": "BiTFORGE focuses on software, infrastructure, intelligence, automation and security as connected engineering disciplines.",
+    "scene": 6
+  },
+  {
+    "title": "Our Story",
+    "path": "/company/our-story",
+    "group": "Company",
+    "summary": "The BiTFORGE identity is rooted in the idea of forging technology through continuous engineering and improvement.",
+    "scene": 7
+  },
+  {
+    "title": "Mission & Vision",
+    "path": "/company/mission-vision",
+    "group": "Company",
+    "summary": "Build secure, scalable and intelligent digital systems that address real organizational needs.",
+    "scene": 8
+  },
+  {
+    "title": "Leadership Team",
+    "path": "/company/leadership",
+    "group": "Company",
+    "summary": "Leadership profiles will be published after approval. Contact BiTFORGE for organizational inquiries.",
+    "scene": 9
+  },
+  {
+    "title": "Corporate Values",
+    "path": "/company/values",
+    "group": "Company",
+    "summary": "Precision, accountability, security, continuous learning and practical innovation guide the proposed engineering approach.",
+    "scene": 10
+  },
+  {
+    "title": "Partnerships",
+    "path": "/company/partnerships",
+    "group": "Company",
+    "summary": "Explore collaboration opportunities in technology delivery, infrastructure and research.",
+    "scene": 11
+  },
+  {
+    "title": "Global Presence",
+    "path": "/company/global-presence",
+    "group": "Company",
+    "summary": "Contact our team to discuss service availability and project locations. Office listings require confirmation.",
+    "scene": 12
+  },
+  {
+    "title": "Services",
+    "path": "/services",
+    "group": "Services",
+    "summary": "Explore the BiTFORGE services ecosystem.",
+    "scene": 13
+  },
+  {
+    "title": "Software Engineering",
+    "path": "/services/software-engineering",
+    "group": "Services",
+    "summary": "Design maintainable applications, APIs and integrations around clear requirements, testing and deployment workflows.",
+    "scene": 14
+  },
+  {
+    "title": "Cloud Infrastructure",
+    "path": "/services/cloud-infrastructure",
+    "group": "Services",
+    "summary": "Plan resilient cloud environments with identity controls, observability, backups and cost-aware scaling.",
+    "scene": 15
+  },
+  {
+    "title": "Artificial Intelligence",
+    "path": "/services/artificial-intelligence",
+    "group": "Services",
+    "summary": "Explore practical AI systems grounded in reliable data, evaluation and human oversight.",
+    "scene": 16
+  },
+  {
+    "title": "Cybersecurity",
+    "path": "/services/cybersecurity",
+    "group": "Services",
+    "summary": "Assess risk, strengthen access controls and design layered defenses for applications and infrastructure.",
+    "scene": 17
+  },
+  {
+    "title": "Automation",
+    "path": "/services/automation",
+    "group": "Services",
+    "summary": "Connect repetitive workflows through validated triggers, integrations and observable execution.",
+    "scene": 18
+  },
+  {
+    "title": "Managed Services",
+    "path": "/services/managed-services",
+    "group": "Services",
+    "summary": "Define monitoring, incident response, maintenance and service expectations for technology operations.",
+    "scene": 19
+  },
+  {
+    "title": "Digital Transformation",
+    "path": "/services/digital-transformation",
+    "group": "Services",
+    "summary": "Assess existing processes and plan incremental modernization around measurable business outcomes.",
+    "scene": 20
+  },
+  {
+    "title": "Enterprise Systems",
+    "path": "/services/enterprise-systems",
+    "group": "Services",
+    "summary": "Connect business applications, data and infrastructure through maintainable integration patterns.",
+    "scene": 21
+  },
+  {
+    "title": "Products",
+    "path": "/products",
+    "group": "Products",
+    "summary": "Explore the BiTFORGE products ecosystem.",
+    "scene": 22
+  },
+  {
+    "title": "BitCore",
+    "path": "/products/bitcore",
+    "group": "Products",
+    "summary": "Proposed product concept centered on a connected digital infrastructure core.",
+    "scene": 23
+  },
+  {
+    "title": "BitAI",
+    "path": "/products/bitai",
+    "group": "Products",
+    "summary": "Proposed intelligence product concept; commercial capabilities and availability are not yet confirmed.",
+    "scene": 24
+  },
+  {
+    "title": "BitCloud",
+    "path": "/products/bitcloud",
+    "group": "Products",
+    "summary": "Proposed cloud ecosystem concept focused on infrastructure visibility.",
+    "scene": 25
+  },
+  {
+    "title": "BitVault",
+    "path": "/products/bitvault",
+    "group": "Products",
+    "summary": "Proposed security and protected-data product concept.",
+    "scene": 26
+  },
+  {
+    "title": "BitFlow",
+    "path": "/products/bitflow",
+    "group": "Products",
+    "summary": "Proposed workflow orchestration product concept.",
+    "scene": 27
+  },
+  {
+    "title": "Enterprise Dashboard",
+    "path": "/products/enterprise-dashboard",
+    "group": "Products",
+    "summary": "Explore an illustrative command-center concept, not a live operational dashboard.",
+    "scene": 28
+  },
+  {
+    "title": "Integrations",
+    "path": "/products/integrations",
+    "group": "Products",
+    "summary": "Discuss API and system integration requirements, authentication and data exchange.",
+    "scene": 29
+  },
+  {
+    "title": "Industries",
+    "path": "/industries",
+    "group": "Industries",
+    "summary": "Explore the BiTFORGE industries ecosystem.",
+    "scene": 30
+  },
+  {
+    "title": "Finance",
+    "path": "/industries/finance",
+    "group": "Industries",
+    "summary": "Explore secure transaction workflows, auditability and resilient financial infrastructure.",
+    "scene": 31
+  },
+  {
+    "title": "Healthcare",
+    "path": "/industries/healthcare",
+    "group": "Industries",
+    "summary": "Explore interoperable systems, privacy-aware information handling and reliable clinical connectivity.",
+    "scene": 32
+  },
+  {
+    "title": "Government",
+    "path": "/industries/government",
+    "group": "Industries",
+    "summary": "Explore accessible public services, secure infrastructure and accountable digital workflows.",
+    "scene": 33
+  },
+  {
+    "title": "Education",
+    "path": "/industries/education",
+    "group": "Industries",
+    "summary": "Explore connected learning environments, campus networks and accessible digital services.",
+    "scene": 34
+  },
+  {
+    "title": "Telecommunications",
+    "path": "/industries/telecommunications",
+    "group": "Industries",
+    "summary": "Explore network monitoring, capacity planning, connectivity and service reliability.",
+    "scene": 35
+  },
+  {
+    "title": "Retail",
+    "path": "/industries/retail",
+    "group": "Industries",
+    "summary": "Explore inventory integration, commerce workflows and customer-facing digital systems.",
+    "scene": 36
+  },
+  {
+    "title": "Energy",
+    "path": "/industries/energy",
+    "group": "Industries",
+    "summary": "Explore monitoring, operational data and resilient infrastructure for energy environments.",
+    "scene": 37
+  },
+  {
+    "title": "Manufacturing",
+    "path": "/industries/manufacturing",
+    "group": "Industries",
+    "summary": "Explore production visibility, digital twins and industrial workflow integration.",
+    "scene": 38
+  },
+  {
+    "title": "Technology",
+    "path": "/technology",
+    "group": "Technology",
+    "summary": "Explore the BiTFORGE technology ecosystem.",
+    "scene": 39
+  },
+  {
+    "title": "Artificial Intelligence",
+    "path": "/technology/artificial-intelligence",
+    "group": "Technology",
+    "summary": "Explore practical AI systems grounded in reliable data, evaluation and human oversight.",
+    "scene": 40
+  },
+  {
+    "title": "Machine Learning",
+    "path": "/technology/machine-learning",
+    "group": "Technology",
+    "summary": "Evaluate models against representative data, measurable objectives and deployment constraints.",
+    "scene": 41
+  },
+  {
+    "title": "Generative AI",
+    "path": "/technology/generative-ai",
+    "group": "Technology",
+    "summary": "Explore retrieval-grounded generation, evaluation and controlled content workflows.",
+    "scene": 42
+  },
+  {
+    "title": "Cloud Computing",
+    "path": "/technology/cloud-computing",
+    "group": "Technology",
+    "summary": "Explore distributed computing, elastic capacity and infrastructure automation.",
+    "scene": 43
+  },
+  {
+    "title": "Cybersecurity",
+    "path": "/technology/cybersecurity",
+    "group": "Technology",
+    "summary": "Assess risk, strengthen access controls and design layered defenses for applications and infrastructure.",
+    "scene": 44
+  },
+  {
+    "title": "Digital Twins",
+    "path": "/technology/digital-twins",
+    "group": "Technology",
+    "summary": "Explore digital representations of physical systems for monitoring and scenario analysis.",
+    "scene": 45
+  },
+  {
+    "title": "Edge Computing",
+    "path": "/technology/edge-computing",
+    "group": "Technology",
+    "summary": "Explore processing closer to devices to reduce latency and dependence on central connectivity.",
+    "scene": 46
+  },
+  {
+    "title": "Quantum Research",
+    "path": "/technology/quantum-research",
+    "group": "Technology",
+    "summary": "An exploratory technology topic; no active research program is claimed.",
+    "scene": 47
+  },
+  {
+    "title": "Solutions",
+    "path": "/solutions",
+    "group": "Solutions",
+    "summary": "Explore the BiTFORGE solutions ecosystem.",
+    "scene": 48
+  },
+  {
+    "title": "Enterprise Solutions",
+    "path": "/solutions/enterprise",
+    "group": "Solutions",
+    "summary": "Align application, network and security architecture with organizational requirements.",
+    "scene": 49
+  },
+  {
+    "title": "Startup Solutions",
+    "path": "/solutions/startups",
+    "group": "Solutions",
+    "summary": "Prioritize validated product requirements, lean delivery and scalable foundations.",
+    "scene": 50
+  },
+  {
+    "title": "Government Solutions",
+    "path": "/solutions/government",
+    "group": "Solutions",
+    "summary": "Plan accessible, secure and maintainable public-sector digital systems.",
+    "scene": 51
+  },
+  {
+    "title": "Smart Cities",
+    "path": "/solutions/smart-cities",
+    "group": "Solutions",
+    "summary": "Explore connected infrastructure, sensor networks and privacy-aware urban services.",
+    "scene": 52
+  },
+  {
+    "title": "Industry 4.0",
+    "path": "/solutions/industry-4-0",
+    "group": "Solutions",
+    "summary": "Explore industrial connectivity, process visibility and automation.",
+    "scene": 53
+  },
+  {
+    "title": "Infrastructure Modernization",
+    "path": "/solutions/infrastructure-modernization",
+    "group": "Solutions",
+    "summary": "Assess legacy dependencies and plan staged migration with rollback and continuity controls.",
+    "scene": 54
+  },
+  {
+    "title": "Resources",
+    "path": "/resources",
+    "group": "Resources",
+    "summary": "Explore the BiTFORGE resources ecosystem.",
+    "scene": 55
+  },
+  {
+    "title": "Blog",
+    "path": "/resources/blog",
+    "group": "Resources",
+    "summary": "A publication channel for engineering perspectives and technical learning.",
+    "scene": 56
+  },
+  {
+    "title": "Research Papers",
+    "path": "/resources/research-papers",
+    "group": "Resources",
+    "summary": "A publication channel for approved research outputs.",
+    "scene": 57
+  },
+  {
+    "title": "White Papers",
+    "path": "/resources/white-papers",
+    "group": "Resources",
+    "summary": "A channel for approved technical and strategic publications.",
+    "scene": 58
+  },
+  {
+    "title": "Videos",
+    "path": "/resources/videos",
+    "group": "Resources",
+    "summary": "A channel for approved demonstrations and educational media.",
+    "scene": 59
+  },
+  {
+    "title": "Case Studies",
+    "path": "/resources/case-studies",
+    "group": "Resources",
+    "summary": "Verified project outcomes will be published only with approval.",
+    "scene": 60
+  },
+  {
+    "title": "Documentation",
+    "path": "/resources/documentation",
+    "group": "Resources",
+    "summary": "Technical documentation will be published alongside confirmed products and integrations.",
+    "scene": 61
+  },
+  {
+    "title": "Events",
+    "path": "/resources/events",
+    "group": "Resources",
+    "summary": "Confirmed event details and registration information will appear here.",
+    "scene": 62
+  },
+  {
+    "title": "Careers",
+    "path": "/careers",
+    "group": "Careers",
+    "summary": "Explore the BiTFORGE careers ecosystem.",
+    "scene": 63
+  },
+  {
+    "title": "Open Positions",
+    "path": "/careers/open-positions",
+    "group": "Careers",
+    "summary": "No verified vacancies are supplied. Recruitment inquiries can be submitted through contact.",
+    "scene": 64
+  },
+  {
+    "title": "Internship Program",
+    "path": "/careers/internship",
+    "group": "Careers",
+    "summary": "Program dates and eligibility require approval before applications open.",
+    "scene": 65
+  },
+  {
+    "title": "Learning Programs",
+    "path": "/careers/learning-programs",
+    "group": "Careers",
+    "summary": "Explore potential learning initiatives in engineering and digital infrastructure.",
+    "scene": 66
+  },
+  {
+    "title": "Benefits",
+    "path": "/careers/benefits",
+    "group": "Careers",
+    "summary": "Employment benefits will be disclosed with approved role information.",
+    "scene": 67
+  },
+  {
+    "title": "Culture",
+    "path": "/careers/culture",
+    "group": "Careers",
+    "summary": "We emphasize thoughtful engineering, collaboration and continuous improvement.",
+    "scene": 68
+  },
+  {
+    "title": "Life at BiTFORGE",
+    "path": "/careers/life-at-bitforge",
+    "group": "Careers",
+    "summary": "Explore the engineering principles behind the BiTFORGE working culture.",
+    "scene": 69
+  },
+  {
+    "title": "Investors",
+    "path": "/investors",
+    "group": "Investors",
+    "summary": "Explore the BiTFORGE investors ecosystem.",
+    "scene": 70
+  },
+  {
+    "title": "Financial Reports",
+    "path": "/investors/financial-reports",
+    "group": "Investors",
+    "summary": "No approved financial reports have been supplied for publication.",
+    "scene": 71
+  },
+  {
+    "title": "Governance",
+    "path": "/investors/governance",
+    "group": "Investors",
+    "summary": "Formal governance disclosures require organizational approval.",
+    "scene": 72
+  },
+  {
+    "title": "Stock Information",
+    "path": "/investors/stock-information",
+    "group": "Investors",
+    "summary": "No verified public listing or ticker has been supplied.",
+    "scene": 73
+  },
+  {
+    "title": "Shareholders",
+    "path": "/investors/shareholders",
+    "group": "Investors",
+    "summary": "Shareholder information is not available for public disclosure in this build.",
+    "scene": 74
+  },
+  {
+    "title": "News Releases",
+    "path": "/investors/news-releases",
+    "group": "Investors",
+    "summary": "Approved corporate announcements will be published here.",
+    "scene": 75
+  },
+  {
+    "title": "Contact",
+    "path": "/contact",
+    "group": "Contact",
+    "summary": "Explore the BiTFORGE contact ecosystem.",
+    "scene": 76
+  },
+  {
+    "title": "Contact Us",
+    "path": "/contact/contact-us",
+    "group": "Contact",
+    "summary": "Tell us about your technology requirements.",
+    "scene": 77
+  },
+  {
+    "title": "Global Offices",
+    "path": "/contact/global-offices",
+    "group": "Contact",
+    "summary": "Office addresses are awaiting confirmation; use the contact channel for location inquiries.",
+    "scene": 78
+  },
+  {
+    "title": "Support Center",
+    "path": "/contact/support",
+    "group": "Contact",
+    "summary": "Describe your technical support requirements and relevant context.",
+    "scene": 79
+  },
+  {
+    "title": "Partnership Inquiry",
+    "path": "/contact/partnership-inquiry",
+    "group": "Contact",
+    "summary": "Tell us about your organization and proposed collaboration.",
+    "scene": 80
+  },
+  {
+    "title": "Request Demo",
+    "path": "/contact/request-demo",
+    "group": "Contact",
+    "summary": "Describe the capability or concept you would like to explore.",
+    "scene": 81
+  }
+]

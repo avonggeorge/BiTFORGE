@@ -1,0 +1,1 @@
+export default function Page(){return <section className="section"><h1>Security disclosure</h1><p>Use the contact channel to request an approved security reporting process. Do not include secrets in public forms.</p></section>}

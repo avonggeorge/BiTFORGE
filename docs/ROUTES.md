@@ -1,0 +1,82 @@
+# Core routes
+- `/` — Home
+- `/future-vision` — Future Vision
+- `/innovation-lab` — Innovation Lab
+- `/leadership-message` — Leadership Message
+- `/company` — Company
+- `/company/about` — About BiTFORGE
+- `/company/our-story` — Our Story
+- `/company/mission-vision` — Mission & Vision
+- `/company/leadership` — Leadership Team
+- `/company/values` — Corporate Values
+- `/company/partnerships` — Partnerships
+- `/company/global-presence` — Global Presence
+- `/services` — Services
+- `/services/software-engineering` — Software Engineering
+- `/services/cloud-infrastructure` — Cloud Infrastructure
+- `/services/artificial-intelligence` — Artificial Intelligence
+- `/services/cybersecurity` — Cybersecurity
+- `/services/automation` — Automation
+- `/services/managed-services` — Managed Services
+- `/services/digital-transformation` — Digital Transformation
+- `/services/enterprise-systems` — Enterprise Systems
+- `/products` — Products
+- `/products/bitcore` — BitCore
+- `/products/bitai` — BitAI
+- `/products/bitcloud` — BitCloud
+- `/products/bitvault` — BitVault
+- `/products/bitflow` — BitFlow
+- `/products/enterprise-dashboard` — Enterprise Dashboard
+- `/products/integrations` — Integrations
+- `/industries` — Industries
+- `/industries/finance` — Finance
+- `/industries/healthcare` — Healthcare
+- `/industries/government` — Government
+- `/industries/education` — Education
+- `/industries/telecommunications` — Telecommunications
+- `/industries/retail` — Retail
+- `/industries/energy` — Energy
+- `/industries/manufacturing` — Manufacturing
+- `/technology` — Technology
+- `/technology/artificial-intelligence` — Artificial Intelligence
+- `/technology/machine-learning` — Machine Learning
+- `/technology/generative-ai` — Generative AI
+- `/technology/cloud-computing` — Cloud Computing
+- `/technology/cybersecurity` — Cybersecurity
+- `/technology/digital-twins` — Digital Twins
+- `/technology/edge-computing` — Edge Computing
+- `/technology/quantum-research` — Quantum Research
+- `/solutions` — Solutions
+- `/solutions/enterprise` — Enterprise Solutions
+- `/solutions/startups` — Startup Solutions
+- `/solutions/government` — Government Solutions
+- `/solutions/smart-cities` — Smart Cities
+- `/solutions/industry-4-0` — Industry 4.0
+- `/solutions/infrastructure-modernization` — Infrastructure Modernization
+- `/resources` — Resources
+- `/resources/blog` — Blog
+- `/resources/research-papers` — Research Papers
+- `/resources/white-papers` — White Papers
+- `/resources/videos` — Videos
+- `/resources/case-studies` — Case Studies
+- `/resources/documentation` — Documentation
+- `/resources/events` — Events
+- `/careers` — Careers
+- `/careers/open-positions` — Open Positions
+- `/careers/internship` — Internship Program
+- `/careers/learning-programs` — Learning Programs
+- `/careers/benefits` — Benefits
+- `/careers/culture` — Culture
+- `/careers/life-at-bitforge` — Life at BiTFORGE
+- `/investors` — Investors
+- `/investors/financial-reports` — Financial Reports
+- `/investors/governance` — Governance
+- `/investors/stock-information` — Stock Information
+- `/investors/shareholders` — Shareholders
+- `/investors/news-releases` — News Releases
+- `/contact` — Contact
+- `/contact/contact-us` — Contact Us
+- `/contact/global-offices` — Global Offices
+- `/contact/support` — Support Center
+- `/contact/partnership-inquiry` — Partnership Inquiry
+- `/contact/request-demo` — Request Demo

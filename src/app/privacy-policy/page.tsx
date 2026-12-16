@@ -1,0 +1,1 @@
+export default function Page(){return <section className="section"><h1>Privacy</h1><p>This development build collects inquiry details when submitted. Production publication requires an approved privacy notice, retention schedule and controller contact.</p></section>}

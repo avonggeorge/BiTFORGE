@@ -1,0 +1,1 @@
+export default function Page(){return <section className="section"><h1>Accessibility</h1><p>This build includes keyboard navigation and reduced-motion support. Formal accessibility testing remains required.</p></section>}

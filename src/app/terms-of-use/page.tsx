@@ -1,0 +1,1 @@
+export default function Page(){return <section className="section"><h1>Terms of use</h1><p>Production terms require legal approval. Product concepts and illustrative visualizations are not offers or guarantees.</p></section>}

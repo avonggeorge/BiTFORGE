@@ -1,0 +1,1 @@
+import Link from "next/link";import {pages} from "@/lib/pages";export default function Sitemap(){return <section className="section"><h1>Sitemap</h1>{pages.map(p=><p key={p.path}><Link href={p.path}>{p.title}</Link></p>)}</section>}

@@ -1,0 +1,1 @@
+import type {MetadataRoute} from "next";import {pages} from "@/lib/pages";export default function sitemap():MetadataRoute.Sitemap{return pages.map(p=>({url:new URL(p.path,process.env.SITE_URL||"http://localhost:3000").href}))}
