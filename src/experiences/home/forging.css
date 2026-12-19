@@ -1,0 +1,136 @@
+/* Studio 3.4.1: scoped to The Forging only. Genesis styles stay unchanged. */
+.genesis .genesis-stage[data-stage="1"] {
+  background: #060913;
+}
+.genesis .genesis-stage[data-stage="1"] .genesis-halo {
+  filter: none;
+  background:
+    radial-gradient(ellipse at 26% 44%, #123e6352, transparent 46%),
+    radial-gradient(ellipse at 16% 76%, #3d21634f, transparent 45%),
+    radial-gradient(ellipse at 41% 16%, #3155801c, transparent 35%),
+    #060913;
+}
+.genesis .genesis-stage[data-stage="1"] .genesis-grid {
+  opacity: .19;
+  mask-image: radial-gradient(ellipse at 27% 50%, #000, transparent 58%);
+}
+.genesis .genesis-stage[data-stage="1"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(270deg, #060913e8 0%, #060913bb 27%, #06091338 49%, transparent 66%),
+    linear-gradient(0deg, #060913b0, transparent 20%);
+}
+.genesis .chapter-1 .genesis-copy {
+  position: relative;
+  width: min(43vw, 650px);
+  z-index: 2;
+}
+.genesis .chapter-1 .genesis-copy .eyebrow {
+  color: #82cfff;
+}
+.genesis .chapter-1 .genesis-copy h2 {
+  font-weight: 450;
+  line-height: 1.03;
+  letter-spacing: -.06em;
+  text-wrap: initial;
+}
+.genesis .chapter-1 h2 span,
+.genesis .chapter-1 h2 em {
+  display: block;
+}
+.genesis .chapter-1 h2 em {
+  font-weight: 650;
+  font-style: normal;
+  color: #8fc8ff;
+  background: linear-gradient(105deg, #7de5ff, #5e8fff 49%, #c4a3ff 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.genesis .chapter-1 .genesis-copy > p:not(.eyebrow) { max-width: 31rem; }
+/* Use the same scroll timeline as the mechanical assembly. Static content
+   remains fully legible if motion is disabled, and links are never hidden. */
+.genesis[data-forge-motion="true"] .chapter-1 .genesis-copy h2 {
+  opacity: var(--forge-copy, 1);
+  transform: translateY(var(--forge-lift, 0px));
+}
+.genesis[data-forge-motion="true"] .chapter-1 .genesis-copy h2 em {
+  filter: drop-shadow(0 0 13px rgb(72 145 255 / var(--forge-ignition, 0)));
+}
+.genesis[data-forge-motion="true"] .chapter-1 .genesis-copy:focus-within h2 {
+  opacity: 1;
+  transform: none;
+}
+
+.forging-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .85rem 1.45rem;
+  margin-top: 1.7rem;
+}
+.forging-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  color: #f0f8ff;
+  background: #0a1b30bb;
+  border: 1px solid #548fc2;
+  padding: .85rem 1.2rem;
+  border-radius: 4px;
+  transition: background .2s, border-color .2s;
+}
+.forging-cta:hover { background: #163760; border-color: #a0e7ff; }
+.forging-actions .genesis-next { margin: 0; color: #bfcee4; border-color: #6986a5; font-size: .9rem; }
+.forging-actions a:focus-visible { outline: 2px solid #a0e7ff; outline-offset: 5px; }
+.forging-static {
+  position: absolute;
+  left: 7vw;
+  top: 50%;
+  width: min(38vw, 540px);
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  padding: 5%;
+  background: radial-gradient(ellipse, #12477255, transparent 68%);
+}
+.forging-static img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 26px #4d7cff50);
+}
+@media (max-width: 800px) {
+  .genesis .genesis-stage[data-stage="1"] .genesis-halo {
+    background: radial-gradient(ellipse at 50% 26%, #233c7088, transparent 55%), #060913;
+  }
+  .genesis .genesis-stage[data-stage="1"]::after {
+    background: linear-gradient(0deg, #060913 37%, transparent 75%);
+  }
+  .genesis .chapter-1 .genesis-copy { width: 100%; }
+  .genesis .chapter-1 .genesis-copy > p:not(.eyebrow) { margin-inline: auto; }
+  .forging-actions { justify-content: center; margin-top: 1rem; }
+  .forging-static {
+    left: 50%;
+    top: 23%;
+    width: min(56vw, 290px);
+    transform: translate(-50%, -50%);
+    padding: 3%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forging-cta { transition: none; }
+  .genesis .chapter-1 { padding-block: 4rem; }
+  .genesis .chapter-1 .forging-static { position: relative; inset: auto; width: min(42vw, 360px); transform: none; flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 800px) {
+  .genesis .chapter-1 { flex-direction: column; align-items: center; gap: 1rem; }
+  .genesis .chapter-1 .forging-static { width: min(55vw, 250px); }
+}
