@@ -1,0 +1,104 @@
+.bf-services.bf-factory {--accent:#ffbf78;}
+.bf-factory .bf-s-hero {
+  background:radial-gradient(ellipse at 68% 38%,#863c1c49,transparent 43%),
+    radial-gradient(ellipse at 81% 76%,#12346675,transparent 44%),#070b17;
+}
+.bf-factory .bf-s-art {width:55%;right:-3%;mask-image:none;}
+.bf-factory .bf-s-art path {stroke:#ffe2a6;stroke-width:4;stroke-dasharray:14 116;
+  animation:sol-flow .94s ease-out 4;filter:drop-shadow(0 0 8px #ff9120);}
+.bf-factory .bf-s-art circle:last-child {animation-delay:.65s;}
+.bf-factory h1 em {background-image:linear-gradient(105deg,#ffe895,#ffab54 55%,#ff805f);}
+.bf-factory .bf-s-primary,.mill-actions button:first-child {
+  color:#211204;background:linear-gradient(110deg,#ffe2a2,#ffab66);box-shadow:0 6px 35px #ef8c3017;
+}
+.bf-factory .bf-s-project .panel button {background:#613616;border-color:#ae6c37;}
+.bf-factory .bf-s-project .panel button:hover {background:#78441e;}
+.bf-factory .bf-s-project {padding-bottom:var(--space);}
+.bf-factory .bf-s-cards {margin-top:2.2rem;}
+.factory-more,.mill-line,.mill-total {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem 1rem;}
+.bf-factory .factory-more {padding-block:1.5rem 3.5rem;}
+.mill-layout {
+  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(2rem,4.8vw,6rem);
+  align-items:start;font-variant-numeric:tabular-nums;
+}
+.mill-graph {
+  background:radial-gradient(ellipse at 10% 0%,#21365e57,transparent 50%),linear-gradient(135deg,#0b1529,#0a1021);
+  padding:clamp(1.3rem,2vw,2.55rem);border-radius:18px;border:1px solid #334364;
+}
+.mill-line h3 span {color:var(--faint);font-weight:420;}
+.mill-tag {color:#8df2d1;background:#65f3ce13;font-size:clamp(.84rem,.92vw,1rem);padding:.28rem .8rem;border-radius:18px;}
+.mill-tag:is([data-phase=warning],[data-phase=planned],[data-phase=transient]) {color:#ffcb85;background:#ffae4319;}
+.mill-tag[data-phase=breakdown] {color:#ffadad;background:#ff657124;}
+.mill-metrics {display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:1.4rem 0 2rem;}
+.mill-metrics button {
+  display:block;text-align:left;font-size:clamp(.88rem,.98vw,1.1rem);line-height:1.4;
+  border-color:#30415c;background:#0c1426;color:#c3d4ea;padding:.8rem 1rem;
+}
+.mill-metrics button strong {display:block;color:#f2f6ff;font-size:clamp(1.6rem,2.05vw,2.6rem);font-weight:520;letter-spacing:-.04em;}
+.mill-metrics button small {font-size:.64em;letter-spacing:0;}
+.mill-metrics button[aria-pressed=true] {border-color:#ffb567b8;background:linear-gradient(120deg,#382927,#221c24);}
+.mill-metrics button[aria-pressed=true] strong {color:#ffc579;}
+.mill-metrics button:hover {border-color:#ffd7af;}
+.mill-plot {position:relative;height:clamp(150px,12vw,235px);margin:0 .7rem 2rem 1.95rem;font-size:.78rem;color:#a9bdd9;}
+.mill-grid {position:absolute;inset-inline:0;height:1px;background:var(--edge);}
+.mill-grid span,.mill-plot>span {position:absolute;}
+.mill-grid span {right:calc(100% + .68rem);transform:translateY(-50%);}
+.mill-plot>span {top:calc(100% + .42rem);transform:translateX(-50%);}
+.mill-plot svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.mill-plot i {position:absolute;width:6px;height:6px;transform:translate(-50%,-50%);background:#ffc382;border-radius:50%;}
+.mill-plot i:last-of-type {width:10px;height:10px;box-shadow:0 0 0 5px #ffbd6f35,0 0 16px #ffbb51;}
+.mill-trace {animation:mill-draw .5s ease-out;}
+@keyframes mill-draw {from{clip-path:inset(-8% 100% -8% -8%)}to{clip-path:inset(-8%)}}
+.mill-key {font-size:clamp(.83rem,.95vw,1.05rem);color:var(--faint);}
+.mill-key label,.mill-key span {display:inline-flex;align-items:center;gap:.48rem;}
+.mill-key span::before {content:"";display:block;width:1.3rem;border-top:3px solid #ffb566;}
+.mill-key label {color:#86d6ff;cursor:pointer;min-height:38px;}
+.mill-key input {margin:0;width:1rem;height:1rem;accent-color:#7dd5ff;}
+.mill-controls {padding-top:1rem;}
+.bf-factory .mill-controls h3 {font-size:clamp(1.46rem,2vw,2.4rem);}
+.mill-controls .mill-reset {padding:.5rem 0;border:0;font-size:.96rem;color:#bacce2;background:none;min-height:44px;}
+.mill-controls .mill-reset:hover {color:#fff;}
+.mill-controls [role=status] {margin:1rem 0 1.55rem;}
+.mill-total {padding-top:1rem;margin-top:1rem;border-top:1px solid var(--edge);color:var(--faint);}
+.mill-total strong {font-size:1.27rem;font-weight:560;color:var(--accent);}
+.mill-actions {display:flex;flex-wrap:wrap;gap:.65rem;}
+.mill-actions button {flex:1 1 auto;min-height:49px;line-height:1.32;font-size:clamp(.92rem,1vw,1.14rem);font-weight:550;padding:.72rem .8rem;}
+.mill-actions button:first-child {border:none;font-weight:640;}
+.mill-actions button:hover {filter:brightness(1.14);}
+.mill-log {border-block:1px solid var(--edge);margin-top:1.75rem;}
+.mill-log summary {display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;min-height:62px;gap:.5rem;}
+.mill-log summary::-webkit-details-marker {display:none;}
+.mill-log summary::after {content:"+";color:var(--accent);font-size:1.4rem;}
+.mill-log[open] summary::after {content:"−";}
+.bf-factory .mill-log p {font-size:.96rem;margin:0 0 1.1rem;}
+@media(min-width:761px) and (max-width:1100px) {
+  .bf-factory .bf-s-art {width:52%;right:-4%;}
+  .bf-factory .bf-s-cards {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .mill-layout {gap:1.65rem;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);}
+}
+@media(max-width:930px) {
+  .mill-layout {grid-template-columns:minmax(0,1fr);gap:1.65rem;}
+  .mill-controls {padding-top:0;}
+}
+@media(max-width:760px) {
+  .bf-factory .bf-s-art {width:min(104%,540px);right:auto;margin:1.8rem 0;}
+  .bf-factory #motor {padding-top:2rem;}
+  .bf-factory h2 {font-size:clamp(1.7rem,6.65vw,2.4rem);}
+  .bf-factory .bf-s-cards {grid-template-columns:1fr;}
+  .mill-graph {padding:1.1rem;}
+  .mill-metrics {gap:.55rem;margin:1.1rem 0 1.6rem;}
+  .mill-metrics button {padding:.7rem;}
+  .mill-layout {gap:1.1rem;}
+  .mill-controls [role=status] {margin:.65rem 0 1rem;}
+  .mill-actions button {padding-inline:.6rem;}
+  .mill-line {gap:.55rem;}
+}
+@media(max-width:490px) {
+  .mill-graph {padding:.85rem;}
+  .bf-factory .mill-graph h3 {font-size:1.08rem;}
+  .mill-metrics button {padding:.55rem;font-size:.83rem;}
+  .mill-tag {font-size:.78rem;padding:.2rem .55rem;}
+  .mill-key {display:grid;gap:0;}
+  .mill-plot {height:130px;}
+  .mill-actions button {font-size:.875rem;}
+}

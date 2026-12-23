@@ -1,0 +1,60 @@
+.bf-services.bf-civic {--accent:#a2cdff;--edge:#a4bcd72b;}
+.bf-civic .civic-hero {background:radial-gradient(ellipse at 77% 45%,#284b7466,transparent 56%),#070b17;}
+.bf-services.bf-civic h1 {font-size:clamp(3rem,5.55vw,6.8rem);}
+.bf-services.bf-civic h1 em {background-image:linear-gradient(110deg,#b9e2ff,#7caff6 65%,#f3d8aa);}
+.bf-civic .bf-s-primary {background:linear-gradient(105deg,#b4dfff,#9cbbf6);}
+.bf-civic .civic-tagline {font-size:clamp(1.25rem,2vw,2rem);font-weight:500;color:#cfe4fc;margin-top:1rem;letter-spacing:-.03em;}
+.bf-civic .civic-art {width:64%;right:-7%;aspect-ratio:3/2;mix-blend-mode:normal;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 12%,#000 88%,transparent);}
+.civic-art img {object-fit:cover;}
+.bf-civic .civic-intro {max-width:82ch;margin:1rem 0 1.7rem;}
+.civic-future-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.75rem,1.4vw,1.5rem);}
+.civic-future-grid article {min-width:0;padding:1.4rem 1.25rem;border-radius:10px;border:1px solid #3c4e6c;background:linear-gradient(140deg,#16263b,#0d1728);}
+.civic-future-grid i {display:block;width:32px;height:2px;background:#a7d7ff;margin-bottom:1rem;box-shadow:0 0 12px #8abfff;}
+.civic-future-grid i[data-tone="1"] {background:#e5c79c;}.civic-future-grid i[data-tone="2"] {background:#98dbda;}.civic-future-grid i[data-tone="3"] {background:#a7b7fb;}
+.bf-civic .civic-future-grid h3 {font-size:1.24rem;margin-bottom:.7rem;}
+.bf-civic .civic-future-grid p {font-size:.93rem;}
+.civic-presets {display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem;}
+.civic-presets button,.civic-actions button,.civic-review button {padding:.65rem .8rem;border:1px solid #4a6589;border-radius:7px;background:#16263a;color:#dce9fc;font-size:.85rem;line-height:1.35;}
+.civic-presets button[aria-pressed=true] {background:#253e60;border-color:#a3ccff;color:#e5f3ff;}
+.civic-workbench {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1rem,2.5vw,2.2rem);align-items:start;}
+.civic-request,.civic-result {min-width:0;border:1px solid #405775;border-radius:14px;background:radial-gradient(ellipse at 100% 0%,#284a7155,transparent 68%),#111b2b;padding:clamp(1rem,2.2vw,2rem);}
+.civic-heading {display:flex;justify-content:space-between;gap:.6rem;align-items:center;flex-wrap:wrap;}
+.bf-civic .civic-heading h3 {font-size:1.35rem;}
+.civic-heading>span {font-size:.78rem;color:#adc5e3;}
+.civic-info {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0 1.25rem;background:#0d1829;border:1px solid #354c69;border-radius:8px;padding:.85rem;}
+.civic-info div {min-width:0;}.civic-info dt {font-size:.72rem;color:#a8c0da;}.civic-info dd {margin:.25rem 0 0;font-size:.85rem;color:#ecf3ff;font-weight:550;overflow-wrap:anywhere;}
+.civic-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .75rem;}
+.civic-fields label {margin:0;display:flex;flex-direction:column;gap:.4rem;font-size:.83rem;color:#c4d5ea;}
+.civic-fields select {width:100%;min-width:0;padding:.7rem .45rem;color:#eef6ff;background:#142335;border:1px solid #4c6686;border-radius:6px;color-scheme:dark;font-size:.85rem;}
+.civic-fields select:focus-visible {outline:2px solid #a6d5ff;outline-offset:2px;}
+.bf-civic .civic-small {font-size:.8rem;margin:1rem 0;}
+.civic-actions {display:flex;gap:.55rem;flex-wrap:wrap;}
+.civic-actions .civic-primary {background:linear-gradient(105deg,#b3dbff,#a5befb);color:#14243e;border-color:transparent;font-weight:650;}
+.civic-actions button:disabled,.civic-review button:disabled {opacity:.48;cursor:not-allowed;}
+.civic-policy {border-top:1px solid #415877;margin-top:1.2rem;padding-top:1rem;}
+.civic-policy h4,.civic-review h4 {font-size:.94rem;font-weight:600;margin:0 0 .6rem;}
+.civic-policy ul {padding-left:1.1rem;list-style:disc;font-size:.8rem;color:#bccee4;line-height:1.6;margin:0;}
+.civic-status {padding:.35rem .55rem;border:1px solid #6a8fbe;border-radius:5px;}
+.civic-status[data-outcome="Received"] {color:#a9eed4;border-color:#6bc8a0;}
+.civic-status:is([data-outcome="Needs evidence"],[data-outcome="Needs revision"],[data-outcome="Waitlisted"],[data-outcome="Paused"]) {color:#f8d6a0;border-color:#b28c5a;}
+.bf-civic .civic-result-note {font-size:.84rem;margin:.85rem 0 1rem;}
+.civic-trail {list-style:none;padding:0;display:grid;gap:.65rem;margin:1rem 0!important;}
+.civic-trail li {--stage:#9aacc8;display:grid;grid-template-columns:30px minmax(0,1fr);gap:.7rem;border:1px solid #3c506c;border-radius:8px;background:#132235;padding:.75rem;}
+.civic-trail li[data-state="Passed"] {--stage:#96e8c6;border-color:#427b6b;}
+.civic-trail li[data-state="Stopped"] {--stage:#ffd399;border-color:#95754d;}
+.civic-marker {display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--stage);border-radius:50%;color:var(--stage);font-size:.83rem;}
+.civic-step-head {display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;}
+.civic-step-head strong {font-size:.91rem;font-weight:600;}
+.civic-step-head span {font-size:.77rem;color:var(--stage);font-weight:550;}
+.bf-civic .civic-trail p {font-size:.79rem;margin-top:.25rem;line-height:1.45;}
+.civic-review {padding:.85rem;border-radius:8px;background:#0c192a;border:1px solid #3d5778;}
+.bf-civic .civic-review p {font-size:.81rem;margin-bottom:.85rem;}
+.civic-review button:not(:disabled) {border-color:#99c9ff;}
+.bf-civic .civic-note {font-size:.82rem;margin-top:1rem;}
+.civic-related {display:flex;gap:1rem;flex-wrap:wrap;color:var(--accent);font-size:.91rem;margin-top:1.5rem;}
+.civic-related a:hover {text-decoration:underline;}
+.civic-foot {display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.5rem;}
+@media(max-width:1050px){.civic-future-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:820px){.civic-workbench{grid-template-columns:1fr;}}
+@media(max-width:760px){.bf-services.bf-civic h1{font-size:clamp(2.6rem,11.9vw,4.9rem);}.bf-civic .civic-art{width:min(130%,650px);margin-top:1rem;}}
+@media(max-width:500px){.civic-future-grid,.civic-fields{grid-template-columns:1fr;}.civic-info{padding:.65rem;gap:.4rem;}.civic-info dd{font-size:.77rem;}}

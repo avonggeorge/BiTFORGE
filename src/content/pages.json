@@ -87,8 +87,15 @@
     "title": "Services",
     "path": "/services",
     "group": "Services",
-    "summary": "Explore the BiTFORGE services ecosystem.",
+    "summary": "Explore network infrastructure, software engineering, cloud, cybersecurity and IT operations services.",
     "scene": 13
+  },
+  {
+    "title": "Network Infrastructure",
+    "path": "/services/network-infrastructure",
+    "group": "Services",
+    "summary": "Connect offices, campuses and branches with fibre, switching, enterprise Wi-Fi and resilient WAN links.",
+    "scene": 82
   },
   {
     "title": "Software Engineering",
@@ -126,10 +133,10 @@
     "scene": 18
   },
   {
-    "title": "Managed Services",
+    "title": "IT Operations & Managed Services",
     "path": "/services/managed-services",
     "group": "Services",
-    "summary": "Define monitoring, incident response, maintenance and service expectations for technology operations.",
+    "summary": "Monitor infrastructure, respond to incidents and keep essential systems running with planned maintenance and support.",
     "scene": 19
   },
   {

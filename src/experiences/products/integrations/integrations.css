@@ -1,0 +1,120 @@
+.bf-services.bf-connect {--accent:#89f4de;}
+.bf-connect .bf-s-hero {
+  background:radial-gradient(ellipse at 72% 54%,#0e54613d,transparent 42%),
+    radial-gradient(ellipse at 92% 33%,#1a387340,transparent 44%),#050916;
+}
+.bf-connect .bf-s-hero::before {opacity:.87;}
+.bf-connect .bf-s-art {
+  aspect-ratio:1;width:min(54%,900px);right:-3%;
+  mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent),
+    linear-gradient(0deg,transparent,black 15%,black 87%,transparent);
+}
+.bf-connect .bf-s-art svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.bf-connect .bf-s-art path {stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-dasharray:7 110;
+  filter:drop-shadow(0 0 12px #37fbff);animation:ix-transfer 1.6s ease-in-out 2 both;}
+.bf-connect .bf-s-art path+path {animation-delay:.66s;}
+@keyframes ix-transfer {0%{opacity:0;stroke-dashoffset:8}10%,44%{opacity:1}56%,100%{opacity:0;stroke-dashoffset:-100}}
+.bf-connect h1 {font-size:min(6.85vw,8.25rem);}
+.bf-connect h1 em {font-weight:630;padding-bottom:.18em;margin-bottom:-.16em;background-image:linear-gradient(108deg,#aeffe0,#58e6eb 55%,#8cbaff);}
+.bf-connect .ix-tagline {font-size:clamp(1.28rem,2vw,2.45rem);letter-spacing:-.038em;color:#edfcff;
+  line-height:1.24;margin-top:1rem;width:auto;font-weight:520;}
+.bf-connect .bf-s-copy p+p {margin-top:.9rem;}
+.bf-connect :is(a,button,input,textarea):focus-visible {outline:2px solid #91eaff;outline-offset:4px;}
+.ix-row,.ix-more,.ix-conditions,.ix-switch {display:flex;align-items:center;flex-wrap:wrap;gap:1rem;justify-content:space-between;}
+.bf-connect .ix-intro {margin-top:1rem;}
+.ix-switch {display:inline-flex;gap:3px;padding:4px;border-radius:12px;background:#10192a;border:1px solid var(--edge);}
+.ix-switch button,.ix-conditions button {font-weight:530;font-size:.94rem;background:transparent;color:#bfcae3;border:1px solid transparent;padding:.58rem 1rem;}
+.ix-conditions {gap:.45rem;}
+.ix-conditions button {border-color:#385170;}
+.ix-switch button:hover,.ix-conditions button:hover {background:#193544;color:white;}
+.ix-switch button[aria-pressed=true],.ix-conditions button[aria-pressed=true] {color:#d0fff5;border-color:#77edc980;background:linear-gradient(115deg,#164640,#112c3e);}
+.ix-reset {background:none;border:0;color:var(--faint);padding:.5rem 0;font-size:.93rem;}
+.ix-reset:hover {color:white;}
+.ix-reset:disabled {cursor:default;opacity:.64;}
+.ix-board,.ix-code {background:linear-gradient(118deg,#101d32,#080f20);border:1px solid #8ba9de45;border-radius:19px;
+  padding:clamp(1.25rem,2.5vw,3rem);}
+.ix-board {margin-top:2rem;--state:var(--accent);}
+.ix-board[data-warning=true] {--state:#ffcd89;}
+.ix-signals {display:grid;grid-template-columns:1fr .46fr 1fr .46fr 1fr;align-items:center;margin:2.4rem 0;}
+.ix-station {display:flex;align-items:center;gap:1rem;border-radius:12px;padding:1.3rem;background:#0a1528;border:1px solid #395071;}
+.ix-station svg {color:#8dcaff;flex:none;}
+.ix-station:nth-child(3) svg,.ix-station:nth-child(3) span {color:var(--state);}
+.ix-station:last-child svg,.ix-signals[data-received=true] .ix-station:last-child span {color:#84f4d4;}
+.ix-station strong {font-size:clamp(1rem,1.2vw,1.38rem);font-weight:570;letter-spacing:-.02em;}
+.ix-station span {display:block;font-size:.88rem;color:#b4c6de;}
+.ix-signals i {height:2px;background:#385774;position:relative;}
+.ix-signals i::after {content:"";position:absolute;right:1px;top:-3px;width:8px;height:8px;transform:rotate(-45deg);border-right:2px solid #88dced;border-bottom:2px solid #88dced;}
+.ix-signals[data-sent=true] i:nth-child(2)::before,.ix-signals[data-received=true] i:nth-child(4)::before {
+  content:"";position:absolute;background:#d2fff4;box-shadow:0 0 12px 3px #4ff5ed;border-radius:100%;
+  width:7px;height:7px;top:-2px;animation:ix-send .78s ease-in-out both;opacity:0;}
+.ix-signals i:nth-child(4)::before {animation-delay:.76s!important;}
+@keyframes ix-send {0%{left:0;opacity:0}15%,80%{opacity:1}100%{left:98%;opacity:0}}
+.ix-trace,.ix-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);}
+.ix-trace {border-top:1px solid var(--edge);padding-top:2rem;}
+.ix-trace h3 {font-size:clamp(1.5rem,2vw,2.45rem);color:var(--state);margin-bottom:.6rem;}
+.bf-connect .ix-team {color:#a2ebff;font-size:.94rem;margin-top:.7rem;}
+.ix-send {margin-top:1.3rem;border:0;display:inline-flex;gap:1rem;align-items:center;padding:.85rem 1.2rem;}
+.bf-connect .bf-s-primary,.ix-send {background:linear-gradient(113deg,#93f7d6,#8fdfff);color:#041c24;font-weight:640;}
+.ix-send:hover {filter:brightness(1.1);}
+.ix-log strong {font-weight:560;font-size:1.1rem;}
+.ix-log .ix-row span {color:#a5cae8;font:500 .84rem ui-monospace,monospace;}
+.ix-log ol {margin-top:.7rem;}
+.ix-log li {border-top:1px solid var(--edge);padding:.7rem 0;color:#c9d6ed;font-size:.96rem;overflow-wrap:anywhere;}
+.ix-log li:last-child:not(:first-child) {color:var(--state);}
+.bf-connect .ix-small {font-size:.92rem;}
+.ix-caption,.ix-bottom {margin-top:1.35rem;gap:.4rem 1.45rem;}
+.ix-fields {margin-top:2.1rem;}
+.ix-fields dl {margin:1.4rem 0;}
+.ix-fields dl div {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.1rem;padding:.9rem 0;border-top:1px solid var(--edge);}
+.ix-fields dt {color:#bdcfe9;}
+.ix-fields dd {font-weight:540;color:#b3fff3;}
+.ix-fields .bf-s-secondary {margin-top:1rem;}
+.ix-code {padding:clamp(1rem,2vw,2rem);align-self:start;}
+.ix-code pre {margin:1.25rem 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#b5e4ff;font:500 clamp(.84rem,1vw,1rem)/1.75 ui-monospace,monospace;}
+.ix-code a {display:inline-flex;gap:1rem;align-items:center;color:var(--accent);font-size:.94rem;font-weight:560;padding:.65rem 0;}
+.ix-code a:hover {text-decoration:underline;text-underline-offset:4px;}
+.bf-connect .bf-s-project {padding-bottom:var(--space);}
+.bf-connect .ix-more {padding-block:1.6rem 3.5rem;}
+@media(max-width:1040px){
+  .ix-signals {grid-template-columns:1fr .23fr 1fr .23fr 1fr;}
+  .ix-station {flex-direction:column;text-align:center;gap:.45rem;padding:.95rem .5rem;}
+  .ix-trace,.ix-fields {gap:1.8rem;}
+  .bf-connect .bf-s-actions {gap:.5rem 1.1rem;}
+}
+@media(max-width:800px){
+  .ix-trace,.ix-fields {grid-template-columns:1fr;}
+  .ix-switch button,.ix-conditions button {font-size:.87rem;padding:.6rem .77rem;}
+}
+@media(max-width:760px){
+  .bf-connect .bf-s-art {width:min(110%,440px);right:auto;margin:.2rem 0 0;}
+  .bf-connect h1 {font-size:clamp(2.6rem,14.3vw,5.1rem);}
+  .ix-board {padding:1rem;}
+  .ix-signals {margin:1.55rem 0;}
+  .ix-conditions {justify-content:start;}
+}
+@media(max-width:600px){
+  .ix-board>.ix-row {align-items:stretch;gap:.4rem;position:relative;}
+  .ix-conditions {display:grid;grid-template-columns:1fr 1fr;gap:.4rem;width:100%;}
+  .ix-conditions button,.ix-reset {font-size:.82rem;padding:.61rem .25rem;line-height:1.35;min-height:44px;}
+  .ix-reset {position:absolute;right:0;bottom:0;width:calc(50% - .2rem);height:calc(50% - .2rem);}
+  .ix-conditions button {height:100%;}
+  .ix-signals {grid-template-columns:1fr;justify-items:center;margin:1rem 0 1.5rem;}
+  .ix-station {width:100%;flex-direction:row;gap:.75rem;text-align:left;padding:.7rem;}
+  .ix-station svg {width:26px;}
+  .ix-station span {font-size:.82rem;}
+  .ix-station strong {font-size:.94rem;}
+  .ix-signals i {height:1.65rem;width:2px;}
+  .ix-signals i::after {top:auto;bottom:2px;right:-3px;transform:rotate(45deg);}
+  .ix-signals[data-sent=true] i:nth-child(2)::before,.ix-signals[data-received=true] i:nth-child(4)::before {left:-2px;animation-name:ix-down;}
+  .ix-trace {padding-top:1.45rem;}
+  .ix-send {width:100%;justify-content:center;}
+  .ix-switch button {padding:.59rem .6rem;font-size:.84rem;}
+  .ix-code .ix-switch {gap:0;}
+  .ix-code .ix-switch button {padding:.6rem .46rem;font-size:.8rem;}
+}
+@media(min-width:380px) and (max-width:600px) {
+  .ix-station {gap:.55rem;}
+  .ix-station div {display:flex;align-items:center;justify-content:space-between;gap:.3rem;flex:1;flex-wrap:wrap;}
+  .ix-station span {font-size:.78rem;}
+}
+@keyframes ix-down {0%{top:0;opacity:0}15%,80%{opacity:1}100%{top:90%;opacity:0}}

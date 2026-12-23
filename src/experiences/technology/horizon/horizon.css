@@ -1,0 +1,27 @@
+.horizon-head {display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;}
+.horizon-head .bf-s-label {margin:0 0 1rem;}
+.horizon-head>span {font-size:.76rem;color:#a9bfd7;border-bottom:1px solid var(--edge);padding-bottom:.45rem;}
+.horizon .horizon-intro {max-width:78ch;margin:1rem 0 1.7rem;}
+.horizon-scenarios {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+.horizon-scenarios button {text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:.45rem .6rem;min-width:0;padding:1rem;background:#101a2b;border:1px solid #34465c;border-radius:9px;}
+.horizon-scenarios button small {grid-column:1/-1;color:#b2c5dd;font-size:.78rem;}
+.horizon-scenarios button strong {font-size:clamp(1rem,1.4vw,1.25rem);font-weight:550;line-height:1.3;color:#e8f3ff;overflow-wrap:anywhere;}
+.horizon-scenarios button span {color:var(--accent);}
+.horizon-scenarios button[aria-pressed=true] {border-color:var(--accent);background:linear-gradient(135deg,#1c3044,#162039);box-shadow:inset 0 2px var(--accent);}
+.horizon-scenarios button:hover {border-color:var(--accent);}
+.horizon-detail {margin-top:1.4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;background:radial-gradient(ellipse at 70% 50%,#23375f55,transparent 70%),#0d1628;border:1px solid #31455f;border-radius:14px;padding:clamp(1.15rem,3vw,2.5rem);}
+.horizon-story .bf-s-label {margin-bottom:.65rem;}
+.horizon-story h3 {font-size:clamp(1.55rem,2.6vw,2.6rem);line-height:1.15;margin-bottom:1rem;}
+.horizon-system h3 {font-size:1.04rem;}
+.horizon-system ol {list-style:none;display:flex;flex-direction:column;gap:.55rem;padding:0;margin:.9rem 0 1rem;}
+.horizon-system li {display:flex;align-items:center;gap:.65rem;border:1px solid #425570;padding:.62rem .75rem;background:#142339;border-radius:5px;position:relative;color:#e1efff;font-size:.88rem;}
+.horizon-system li+li::before {content:"";position:absolute;top:-.6rem;left:1.05rem;height:.6rem;border-left:1px solid var(--accent);}
+.horizon-system li span {background:var(--accent);border-radius:100%;width:7px;height:7px;flex:none;box-shadow:0 0 9px var(--accent);}
+.horizon-system p {font-size:.86rem;}
+.horizon-system p strong {display:block;color:#e4f1ff;margin-bottom:.2rem;font-weight:550;}
+.horizon .horizon-disclaimer {font-size:.84rem;margin-top:.9rem;}
+.bf-services .foundations {width:min(88%,1700px);margin:0 auto;padding:1.4rem 0;border-top:1px solid var(--edge);}
+.bf-services .foundations>summary {cursor:pointer;color:var(--accent);font-weight:550;padding:.6rem 0;}
+.bf-services .foundations>.bf-s-block {width:100%;padding-block:1.8rem;}
+.bf-services .foundations .foundation-link {display:inline-block;color:var(--accent);font-size:.85rem;margin:.5rem 0;text-decoration:underline;}
+@media(max-width:700px){.horizon-detail {grid-template-columns:1fr;}.horizon-scenarios {grid-template-columns:1fr;gap:.5rem;}.horizon-scenarios button{padding:.8rem;}}

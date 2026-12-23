@@ -1,0 +1,91 @@
+.bf-services.bf-flow {--accent:#80f3d4;--mint-edge:#78e1ce4a;}
+.bf-flow .bf-s-hero {
+  background:radial-gradient(ellipse at 76% 48%,#0b4f4c55,transparent 43%),
+    radial-gradient(ellipse at 63% 85%,#1a2e5a55,transparent 35%),#050916;
+}
+.bf-flow .bf-s-hero::before {opacity:.82;}
+.bf-flow .bf-s-art {
+  aspect-ratio:1;width:min(51%,865px);right:-1%;
+  mask-image:linear-gradient(90deg,transparent,black 4%,black 96%,transparent),
+    linear-gradient(0deg,transparent,black 12%,black 88%,transparent);
+}
+.bf-flow .bf-s-art svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.bf-flow .bf-s-art path {stroke:#fff;stroke-width:12;stroke-linecap:round;stroke-dasharray:8 110;
+  filter:drop-shadow(0 0 10px cyan);animation:bfl-pulse 2.1s ease-in-out 2 both;}
+.bf-flow .bf-s-art path+path {animation-delay:.86s;}
+@keyframes bfl-pulse {0%{opacity:0;stroke-dashoffset:8}8%,36%{opacity:1}47%,100%{opacity:0;stroke-dashoffset:-100}}
+.bf-flow h1 {font-size:min(8.5vw,10.25rem);letter-spacing:-.065em;}
+.bf-flow h1 em {display:inline;background-image:linear-gradient(110deg,#76e3ff,#69f2da 65%,#9ff5bc);}
+.bf-flow .bfl-tagline {font-size:clamp(1.35rem,2vw,2.45rem);letter-spacing:-.038em;color:#e9fffa;
+  line-height:1.24;margin-top:1rem;width:auto;font-weight:520;}
+.bf-flow .bf-s-copy p+p {margin-top:.9rem;}
+.bf-flow :is(a,button,input,textarea):focus-visible {outline:2px solid #91eaff;outline-offset:4px;}
+.bfl-row,.bfl-more,.bfl-actions {display:flex;align-items:center;flex-wrap:wrap;gap:1rem;justify-content:space-between;}
+.bf-flow .bfl-note {margin-top:1rem;max-width:58ch;}
+.bfl-switch {display:inline-flex;flex-wrap:wrap;gap:3px;padding:4px;border-radius:12px;background:#10192a;border:1px solid var(--edge);}
+.bfl-switch button {font-weight:530;font-size:.94rem;background:transparent;color:#bfcae3;border:1px solid transparent;padding:.58rem 1rem;}
+.bfl-switch button:hover,.bfl-actions button:hover {background:#193544;color:white;}
+.bfl-switch button[aria-pressed=true] {color:#d0fff5;border-color:#77edc980;background:linear-gradient(115deg,#164640,#112c3e);}
+.bfl-layout {display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:clamp(1.6rem,4vw,5rem);
+  margin-top:clamp(1.9rem,3vw,3.8rem);--active:var(--accent);}
+.bfl-layout:is([data-phase=issue],[data-phase=revise]) {--active:#ffce87;}
+.bfl-stages {display:grid;padding:.75rem 0;align-content:space-between;gap:1.9rem;}
+.bfl-stages li {position:relative;display:flex;align-items:center;gap:1.15rem;color:#adbed5;font-size:1.17rem;font-weight:550;}
+.bfl-stages li:not(:last-child)::before {content:"";position:absolute;left:1.44rem;top:50%;height:calc(100% + 3.5rem);
+  width:1px;background:var(--edge);}
+.bfl-stages li[data-finished=true]::before {background:#70dfc5;}
+.bfl-dot {display:grid;place-items:center;width:2.9rem;height:2.9rem;position:relative;border-radius:50%;
+  background:#0c1729;border:1px solid #354762;font:550 1rem ui-monospace,monospace;}
+.bfl-stages small {display:block;font-size:.89rem;color:var(--faint);font-weight:430;}
+.bfl-stages [aria-current] {color:var(--active);}
+.bfl-stages [aria-current] .bfl-dot {border-color:var(--active);box-shadow:0 0 0 6px #7dc5d211,0 0 26px #7ae5d227;}
+.bfl-stages [data-finished=true] .bfl-dot {color:#041523;background:var(--accent);border-color:transparent;}
+.bfl-task {border:1px solid var(--mint-edge);padding:clamp(1.5rem,2.6vw,3.2rem);border-radius:20px;
+  background:radial-gradient(ellipse at 100% 0%,#16565755,transparent 64%),linear-gradient(120deg,#101e31,#091325);
+  display:flex;flex-direction:column;min-height:22.5rem;}
+.bfl-meta,.bfl-log li>span {font:550 .82rem/1.5 ui-monospace,monospace;letter-spacing:.045em;color:var(--active,var(--accent));text-transform:uppercase;}
+.bfl-reset {padding:.5rem .2rem;background:none;border:0;color:var(--faint);font-size:.9rem;}
+.bfl-reset:hover {color:white;}
+.bfl-reset:disabled {opacity:.6;cursor:default;}
+.bfl-task h3 {font-size:clamp(1.65rem,2.2vw,2.7rem);margin-top:1rem;outline:none;}
+.bf-flow .bfl-owner {color:var(--active);font-size:.94rem;margin:.55rem 0 .9rem;}
+.bfl-task p:last-child {color:#d3deef;max-width:56ch;}
+.bfl-actions {margin-top:auto;justify-content:start;gap:.75rem;padding-top:1.75rem;}
+.bfl-actions button,.bfl-result {font-size:.96rem;padding:.77rem 1.08rem;border:1px solid #497380;border-radius:7px;background:#122636;}
+.bf-flow .bf-s-primary,.bfl-actions button:first-child,.bfl-result {background:linear-gradient(113deg,#82f7d2,#82dffd);color:#041c24;border-color:transparent;font-weight:640;}
+.bfl-actions button:first-child:hover,.bfl-result:hover {filter:brightness(1.1);}
+.bfl-links {margin-top:1.25rem;gap:.25rem 1rem;}
+.bfl-log li {display:flex;gap:1.1rem;border-bottom:1px solid var(--edge);padding:1.2rem 0;}
+.bfl-log li:first-child {padding-top:0;}
+.bfl-log li>span {padding-top:.2rem;}
+.bfl-log strong {font-weight:580;color:#f0f6ff;}
+.bfl-log li:first-child strong {color:var(--accent);}
+.bf-flow .bf-s-project {padding-bottom:var(--space);}
+.bf-flow .bfl-more {padding-block:1.6rem 3.5rem;}
+@media(max-width:960px){
+  .bf-flow .bf-s-actions {gap:.6rem 1rem;}
+  .bfl-layout {grid-template-columns:1fr;}
+  .bfl-stages {grid-template-columns:repeat(4,1fr);gap:0;}
+  .bfl-stages li {flex-direction:column;gap:.6rem;font-size:1rem;}
+  .bfl-stages li:not(:last-child)::before {top:1.44rem;left:50%;height:1px;width:100%;}
+  .bfl-stages small {display:none;}
+  .bfl-task {min-height:0;}
+}
+@media(max-width:760px) {
+  .bf-flow .bf-s-art {width:min(106%,430px);right:auto;margin:.2rem 0 0;}
+  .bf-flow h1 {font-size:clamp(3rem,17vw,6rem);}
+  .bfl-switch button {font-size:.87rem;padding:.6rem .76rem;}
+  .bfl-layout {gap:.8rem;margin-top:1rem;}
+  .bfl-stages li {font-size:.85rem;}
+  .bfl-task {padding:1.15rem;}
+  .bfl-task .bfl-row {gap:.5rem;}
+  .bfl-meta {font-size:.73rem;}
+  .bfl-links .bf-s-secondary {font-size:.9rem;}
+}
+@media(max-width:440px) {
+  .bfl-stages li {font-size:.76rem;}
+  .bfl-task {padding:1rem;}
+  .bfl-actions {gap:.55rem;}
+  .bfl-actions button,.bfl-result {width:100%;text-align:center;font-size:.88rem;}
+  .bfl-switch button {font-size:.83rem;}
+}

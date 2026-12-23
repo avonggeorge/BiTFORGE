@@ -5,7 +5,7 @@ export const REVEAL_LOCK = 1.96;
 export const REVEAL_HOLD_END = 2.32;
 
 export const revealCapabilities = [
-  { label: 'Network infrastructure', href: '/services/enterprise-systems', color: '#53dbff', kind: 'network', x: -1.72, y: 1.28 },
+  { label: 'Network infrastructure', href: '/services/network-infrastructure', color: '#53dbff', kind: 'network', x: -1.72, y: 1.28 },
   { label: 'Software engineering', href: '/services/software-engineering', color: '#a78bfa', kind: 'software', x: -1.84, y: 0 },
   { label: 'IT operations', href: '/services/managed-services', color: '#56e7ae', kind: 'automation', x: -1.72, y: -1.28 },
   { label: 'Cloud computing', href: '/services/cloud-infrastructure', color: '#72a9ff', kind: 'cloud', x: 1.72, y: 1.28 },

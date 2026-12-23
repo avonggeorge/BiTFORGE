@@ -1,0 +1,97 @@
+.bf-services.bf-vault {--accent:#edb4ff;--violet-edge:#bba1ff45;}
+.bf-vault .bf-s-hero {
+  background:radial-gradient(ellipse at 76% 49%,#36135377,transparent 48%),
+    radial-gradient(ellipse at 69% 89%,#20206550,transparent 33%),#050916;
+}
+.bf-vault .bf-s-hero::before {opacity:.85;}
+.bf-vault .bf-s-art {
+  aspect-ratio:1;width: min(49%, 825px);right:0;
+  mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent),
+    linear-gradient(0deg,transparent,black 9%,black 94%,transparent);
+}
+.bf-vault .bf-s-art svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.bf-vault .bf-s-art :is(ellipse,path) {stroke:#efffff;stroke-width:5;stroke-linecap:round;stroke-dasharray:6 94;
+  filter:drop-shadow(0 0 9px #61ebff);animation:bv-turn 1.9s ease-in-out 2 both;}
+.bf-vault .bf-s-art ellipse+ellipse {stroke:#ffdeff;stroke-width:3;animation-direction:reverse;}
+.bf-vault .bf-s-art path {stroke-width:6;animation-duration:1.5s;}
+@keyframes bv-turn {0%{opacity:0;stroke-dashoffset:0}20%,70%{opacity:1}100%{opacity:0;stroke-dashoffset:-100}}
+.bf-vault h1 {font-size:min(8.5vw,10.25rem);letter-spacing:-.065em;}
+.bf-vault h1 em {display:inline;background-image:linear-gradient(108deg,#c3acff,#eea6ff 62%,#ffb7e1);}
+.bf-vault .bv-tagline {font-size:clamp(1.3rem,1.95vw,2.36rem);letter-spacing:-.038em;color:#f6efff;
+  line-height:1.24;margin-top:1rem;width:auto;font-weight:520;}
+.bf-vault .bf-s-copy p+p {margin-top:.9rem;}
+.bf-vault .bf-s-primary,.bv-download {background:linear-gradient(112deg,#eebdff,#b3b6ff);color:#100c27;font-weight:640;}
+.bf-vault :is(a,button,input,textarea):focus-visible {outline:2px solid #91eaff;outline-offset:4px;}
+.bv-heading,.bv-line,.bv-more,.bv-next,.bv-readers,.bv-export li {
+  display:flex;align-items:center;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+}
+.bf-vault .bv-intro {margin-top:1rem;}
+.bv-switch {display:inline-flex;flex-wrap:wrap;gap:3px;padding:4px;border-radius:12px;background:#10152a;border:1px solid var(--edge);}
+.bv-switch button {font-weight:520;font-size:.94rem;background:transparent;color:#bfcae3;border:1px solid transparent;padding:.58rem 1rem;}
+.bv-switch button:hover,.bv-track button:hover {background:#242742;color:white;}
+.bv-switch button[aria-pressed=true],.bv-track button[aria-pressed=true] {
+  color:#f5e2ff;border-color:#d095ff77;background:linear-gradient(115deg,#3d295b,#222543);
+}
+.bv-timeline,.bv-compare {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  align-items:stretch;gap:clamp(2rem,6vw,7rem);margin-top:clamp(1.8rem,3vw,3.7rem);}
+.bf-vault .bv-meta {font:550 .8rem/1.5 ui-monospace,monospace;letter-spacing:.04em;color:var(--accent);text-transform:uppercase;}
+.bv-list h3 {margin-top:.7rem;}
+.bv-track {position:relative;margin-top:1.45rem;display:grid;gap:.35rem;}
+.bv-track::before {content:"";position:absolute;inset:12% auto 12% 6px;border-left:1px solid #665889;}
+.bv-track button {display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;
+  position:relative;gap:1.2rem;background:#0c1223;color:#edf1ff;padding:.95rem 1rem;
+  border:1px solid var(--edge);margin-left:1.9rem;font-weight:510;}
+.bv-track button::before {content:"";position:absolute;left:calc(-1.9rem + 1px);width:9px;height:9px;
+  top:calc(50% - 4px);border-radius:50%;background:#9789ba;box-shadow:0 0 0 4px #050915;}
+.bv-track button[aria-pressed=true]::before {background:#f4baff;box-shadow:0 0 11px #e782ff;}
+.bv-track time {font:500 .92rem ui-monospace,monospace;color:#b5c7e6;}
+.bv-track button[aria-pressed=true] time,.bv-track button span:last-child {color:var(--accent);}
+.bv-file,.bv-export {border-radius:20px;border:1px solid var(--violet-edge);padding:clamp(1.4rem,2.6vw,3rem);
+  background:radial-gradient(ellipse at 100% 0%,#4d2a7159,transparent 65%),linear-gradient(125deg,#12182f,#0a1020);}
+.bv-file {display:flex;flex-direction:column;}
+.bv-file svg {color:var(--accent);}
+.bv-file h3 {font-size:clamp(1.8rem,2.2vw,2.7rem);margin-top:1.45rem;}
+.bf-vault .bv-owner {font-size:.95rem;margin:.42rem 0 1rem;color:#dabfff;}
+.bv-file p:last-of-type {color:#cfdaef;padding-bottom:1.55rem;}
+.bv-readers {margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--edge);
+  justify-content:start;gap:.5rem;font-size:.86rem;color:#b8c9e5;}
+.bv-readers strong {font-weight:500;color:#c3edff;padding:.2rem .6rem;background:#17324a;border-radius:5px;}
+.bv-next {margin-top:1.9rem;}
+.bv-next p {max-width:65ch;}
+.bv-next strong {color:white;font-weight:540;margin-right:.5rem;}
+.bf-vault .bv-scope {margin:1.4rem 0 1rem;font-size:clamp(1.1rem,1.42vw,1.75rem);line-height:1.48;color:#edf1ff;}
+.bf-vault .bv-note {font-size:.93rem;max-width:55ch;margin-bottom:.65rem;}
+.bv-export ul {margin:1.2rem 0 1.5rem;}
+.bv-export li {padding:.78rem 0;border-top:1px solid var(--edge);gap:.45rem;}
+.bv-export li strong {font-size:.86rem;color:#9bebd5;font-weight:520;}
+.bv-export li[data-allowed=false] {color:#aebcd4;}
+.bv-export li[data-allowed=false] strong {color:#b5c1d6;}
+.bv-download {display:inline-flex;gap:.9rem;align-items:center;border-radius:7px;font-size:.94rem;padding:.77rem 1.1rem;}
+.bv-download:hover {filter:brightness(1.1);}
+.bf-vault .bv-empty {min-height:3rem;color:var(--accent);}
+.bf-vault .bf-s-project {padding-bottom:var(--space);}
+.bf-vault .bv-more {padding-block:1.6rem 3.5rem;}
+@media(max-width:960px) {
+  .bv-timeline,.bv-compare {grid-template-columns:1fr;gap:1.4rem;}
+  .bv-track button {padding:.65rem .9rem;}
+  .bf-vault .bf-s-actions {gap:.6rem 1rem;}
+}
+@media(max-width:760px) {
+  .bf-vault .bf-s-art {width:min(102%,420px);right:auto;margin:1rem 0 0;}
+  .bf-vault h1 {font-size:clamp(3rem,17vw,6rem);}
+  .bv-switch button {font-size:.86rem;padding:.56rem .74rem;}
+  .bv-track button {gap:.7rem;font-size:.94rem;}
+  .bv-next {gap:.4rem;}
+  .bv-switch {gap:1px;}
+}
+@media(max-width:440px) {
+  .bv-switch button {padding:.65rem .56rem;font-size:.81rem;}
+  .bv-track button {margin-left:1.3rem;padding:.68rem .5rem;gap:.5rem;font-size:.87rem;}
+  .bv-track button::before {left:calc(-1.3rem + 1px);}
+  .bv-track time {font-size:.8rem;}
+  .bv-file,.bv-export {padding:1.1rem;}
+  .bv-export li {font-size:.88rem;}
+  .bv-export li strong {font-size:.79rem;}
+  .bv-readers {font-size:.78rem;}
+  .bv-readers>span {width:100%;}
+}
