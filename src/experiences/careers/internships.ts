@@ -1,0 +1,39 @@
+export const milestones=["Explore","Prototype","Verify","Present"] as const;
+export type Milestone=typeof milestones[number];
+type LabStep={title:string;task:string;artifact:string};
+export type LabTrack={id:string;title:string;description:string;color:string;image:string;related:string;steps:readonly [LabStep,LabStep,LabStep,LabStep]};
+export const labTracks:readonly LabTrack[]=[
+ {id:"network",title:"Network & connectivity",description:"Design the resilient fabric of tomorrow's connected systems.",color:"#80e2fa",image:"/services/network.webp",related:"/careers/open-positions/role-profiles/network-infrastructure-engineer",steps:[
+ {title:"Map a connected campus",task:"Draw a fictional campus in a network simulator. Identify endpoints, addressing, trust boundaries and redundant paths.",artifact:"Topology and IP addressing plan"},
+ {title:"Build the virtual fabric",task:"Configure segmented VLANs and routing in your own isolated lab. Define explicit allowed paths between segments.",artifact:"Reproducible lab configurations"},
+ {title:"Validate the failure modes",task:"Simulate a link outage and measure recovery. Check expected connectivity and denied management access.",artifact:"Connectivity and failover test log"},
+ {title:"Present a resilient design",task:"Explain how telemetry, capacity and automated verification could support a future software-defined network. Document limits.",artifact:"Architecture brief and recovery runbook"}]},
+ {id:"software",title:"Software & digital products",description:"Create thoughtful, accessible applications that can evolve safely.",color:"#c5afff",image:"/services/software.webp",related:"/careers/open-positions/role-profiles/full-stack-software-engineer",steps:[
+ {title:"Define a useful product",task:"Choose a fictional service-request workflow. Describe user needs, accessibility considerations, data boundaries and acceptance criteria.",artifact:"User stories and interface sketch"},
+ {title:"Build a working vertical slice",task:"Implement a small interface, API and data model locally with input validation and role boundaries.",artifact:"Working repository and setup notes"},
+ {title:"Test the product",task:"Test happy paths, invalid inputs, denied access and keyboard navigation. Record fixes rather than hiding defects.",artifact:"Test report and accessibility observations"},
+ {title:"Present the software architecture",task:"Explain the product, deployment assumptions and future extension paths, including responsible AI assistance if appropriate.",artifact:"Demonstration and architecture decision record"}]},
+ {id:"operations",title:"IT operations & reliability",description:"Engineer dependable services and human-centered incident response.",color:"#80e7ba",image:"/services/managed.webp",related:"/careers/open-positions/role-profiles/it-operations-specialist",steps:[
+ {title:"Inventory a service environment",task:"Set up a fictional local service. Identify dependencies, ownership, health signals and recovery objectives.",artifact:"Service map and health checklist"},
+ {title:"Create a monitored service",task:"Add local service health checks, log collection and a reproducible backup procedure.",artifact:"Monitoring and backup configuration"},
+ {title:"Practice recovery",task:"Simulate an authorized outage, follow a diagnostic sequence and restore from a test backup. Record the actual result.",artifact:"Incident timeline and restoration evidence"},
+ {title:"Present an operations playbook",task:"Explain escalation, preventive maintenance and where future automation should stop for human approval.",artifact:"Operations runbook and lessons learned"}]},
+ {id:"cloud",title:"Cloud & platform engineering",description:"Explore reproducible environments and reliable workload delivery.",color:"#98c7ff",image:"/services/cloud.webp",related:"/careers/open-positions/role-profiles/cloud-platform-engineer",steps:[
+ {title:"Model workload placement",task:"Identify dependencies and resource assumptions for a fictional service. Compare local, edge and hosted placement conceptually.",artifact:"Workload map and resource assumptions"},
+ {title:"Build a repeatable deployment",task:"Containerize a simple local service and automate a reproducible build with a health check. Use test secrets only.",artifact:"Container definition and build notes"},
+ {title:"Validate release safety",task:"Simulate a failed release in the sandbox, check the health signal and restore the previous known-good version.",artifact:"Release test results and rollback steps"},
+ {title:"Present a platform design",task:"Communicate the reliability, cost, portability and operational trade-offs for future distributed computing.",artifact:"Platform architecture and decision record"}]},
+ {id:"security",title:"Cybersecurity & digital trust",description:"Practice defensive design with accountable access and verification.",color:"#ffcc8d",image:"/services/security.webp",related:"/careers/open-positions/role-profiles/cybersecurity-engineer",steps:[
+ {title:"Map trust boundaries",task:"Threat-model a fictional application. Identify assets, access roles, data sensitivity and defensive priorities.",artifact:"Threat model and access matrix"},
+ {title:"Implement defensive controls",task:"Configure least-privilege permissions, secure defaults and useful logging in an isolated system you control.",artifact:"Defensive configuration and control checklist"},
+ {title:"Verify access and recovery",task:"Check authorized positive and negative access cases in the lab. Test restoration and record limitations.",artifact:"Control-validation report"},
+ {title:"Present a digital trust design",task:"Discuss how identity, cryptographic agility and human-reviewed detection might evolve over the next decade.",artifact:"Security design brief and risk register"}]},
+ {id:"ai",title:"AI & intelligent automation",description:"Explore evaluated intelligence and workflows with human oversight.",color:"#f2a7e9",image:"/technology/artificial-intelligence.webp",related:"/careers/open-positions/role-profiles/ai-automation-engineer",steps:[
+ {title:"Frame an accountable task",task:"Choose a fictional workflow and create synthetic examples. Define scope, success criteria and situations requiring human review.",artifact:"Task definition and synthetic dataset"},
+ {title:"Build a supervised prototype",task:"Implement a small local classifier or rule-based assistant. Validate inputs and provide a manual fallback.",artifact:"Reproducible prototype and evaluation script"},
+ {title:"Evaluate failures",task:"Measure results on held-out examples. Inspect false results, uncertain cases and potential downstream consequences.",artifact:"Evaluation report and failure analysis"},
+ {title:"Present responsible automation",task:"Explain where assistance is appropriate, where oversight is essential and what a future production system would need.",artifact:"Model or workflow card and demonstration"}]}
+];
+export function getTrack(id:string){return labTracks.find(t=>t.id===id);}
+export function completedSteps(track:LabTrack, checked:readonly number[]){return track.steps.map((_,i)=>i).filter(i=>checked.includes(i));}
+export function labPlanText(track:LabTrack,checked:readonly number[]){const done=completedSteps(track,checked);return ["BiTFORGE — FUTURE ENGINEERS LAB","Illustrative self-study plan only. Not an approved internship, application, admission, employment offer or certification.","",track.title,track.description,"Self-marked milestones: "+done.length+" of "+track.steps.length,"",...track.steps.flatMap((s,i)=>[milestones[i]+" — "+s.title+(done.includes(i)?" [self-marked complete]":""),s.task,"Evidence: "+s.artifact,""]),"Use your own authorized lab or sandbox. Do not share sensitive or client data.","Explore "+track.related].join("\n");}

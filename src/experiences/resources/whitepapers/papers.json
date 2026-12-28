@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "autonomous-enterprise-2036",
+    "topic": "Intelligent systems",
+    "color": "#c0b0ff",
+    "title": "The accountable autonomous enterprise",
+    "subtitle": "A design framework for human-governed machine operations in 2036.",
+    "abstract": "Autonomy should remove operational friction without removing accountability. This paper proposes a control architecture in which specialized agents coordinate work through explicit authority, simulation and evidence.",
+    "art": "/technology/artificial-intelligence.webp",
+    "alt": "Concept illustration of intelligent computing architecture",
+    "related": "/technology/artificial-intelligence",
+    "relatedLabel": "Explore artificial intelligence",
+    "keywords": ["AI", "agents", "automation", "governance", "policy", "human oversight"],
+    "thesis": "Authorize the outcome, constrain the action, and preserve a path back to human control.",
+    "sections": [
+      {"id":"operating-model","heading":"01 / From automation to accountable autonomy","paragraphs":[
+        "Imagine an organization in 2036 where software agents propose maintenance, coordinate workloads and reconcile repetitive transactions. The useful shift is not simply moving more decisions to machines. It is establishing a bounded operating model in which an agent can act only within a documented mandate, and a human remains accountable for that mandate.",
+        "Separate the system into intent, planning, authorization, execution and evidence. An intent is a stated desired outcome; a plan is a candidate sequence of changes. An authorization boundary evaluates the plan against available permissions, budgets and policy. The executor performs only the approved action, while an evidence layer records the outcome and makes exceptions visible.",
+        "Autonomy levels should follow consequences rather than confidence alone. A reversible suggestion can be generated without execution privileges. Routine actions within a narrow mandate may be automated after testing. Changes affecting money, critical services, sensitive information or people should have appropriate independent review and explicit escalation. Avoid treating a model's confidence score as permission."
+      ],"callout":"Design principle: give an agent the smallest useful authority and distinguish a proposal from a committed change."},
+      {"id":"architecture","heading":"02 / Reference architecture and trade-offs","paragraphs":[
+        "The proposed architecture uses a policy evaluation boundary separate from the agent. The planner receives only the context needed to draft a candidate action; the action is represented as structured data, validated against a contract and inspected before execution. The executor uses scoped credentials rather than inheriting every permission held by its operator.",
+        "For an illustrative operations workflow, imagine 100 proposed changes: 60 routine and reversible, 30 requiring review, and 10 prohibited by policy. Even if all 100 plans appear technically valid, only the 60 routine changes qualify for automatic consideration. The 30 await an appropriate decision; the 10 remain blocked. This is a constructed policy example, not a forecast or measured automation rate.",
+        "A review queue introduces delay, and policy enforcement may reject otherwise useful actions. Those costs are part of choosing controlled autonomy over unbounded convenience. A viable design needs clear ownership, authenticated identity, explicit approval scope and a reliable mechanism to suspend automation. A record of activity is valuable only if teams can interpret it."
+      ],"callout":"Decision boundary: intent > plan > policy decision > scoped execution > recorded outcome."},
+      {"id":"evaluation","heading":"03 / Validate before expanding authority","paragraphs":[
+        "Start with observation-only workflows and compare machine proposals with a reviewed baseline. Use purpose-built test scenarios covering ambiguous requests, unavailable dependencies, stale data, conflicting rules and attempts to exceed the assigned mandate. Define the expected safe outcome for each scenario before evaluating the system.",
+        "Measure completion against agreed acceptance criteria, the frequency of unnecessary escalations, the frequency of inappropriate approvals, and the recoverability of changes. These measures must be interpreted together; maximizing unattended completion alone rewards systems that may disregard risk. A failed policy check should not be silently converted into permission.",
+        "Expand mandates gradually after reviews of test evidence and operational incidents. Keep a human-controlled suspension path and rehearse rollback where rollback is possible. Some actions cannot be undone, so prevention and approval remain essential. This framework is a conceptual proposal, not evidence that fully autonomous enterprise operations will be available by 2036."
+      ],"callout":"Validation gate: do not expand authority while consequential failures remain unexplained."}
+    ]
+  },
+  {
+    "slug": "trust-after-the-perimeter",
+    "topic": "Digital trust",
+    "color": "#ffc78c",
+    "title": "Trust after the perimeter",
+    "subtitle": "An identity-first security architecture for a changing cryptographic landscape.",
+    "abstract": "A future security boundary should be a continuously evaluated relationship between identities, resources and permitted actions. Explore a conceptual architecture designed for adaptability, isolation and evidence of recovery.",
+    "art": "/technology/cybersecurity.webp",
+    "alt": "Concept illustration of secure digital infrastructure",
+    "related": "/technology/cybersecurity",
+    "relatedLabel": "Explore cybersecurity",
+    "keywords": ["identity", "security", "resilience", "cryptography", "zero trust", "recovery"],
+    "thesis": "Treat trust as a decision that can be revisited, rather than a permanent property of a network location.",
+    "sections": [
+      {"id":"trust-model","heading":"01 / Make the trust boundary explicit","paragraphs":[
+        "A plausible 2036 enterprise includes human operators, service identities, automated agents and workloads distributed across physical and virtual locations. A network boundary can still provide isolation, but location alone is not a sufficient description of authority. A proposed identity-first design examines who or what is acting, what resource is involved and what action is permitted.",
+        "Model the organization as a set of bounded relationships. Each relationship has an accountable owner, a purpose, a scope and an expiry or review condition. When the context changes, the relationship can be reconsidered rather than remaining trusted indefinitely. A decision system should preserve a record of why access was permitted or denied without exposing sensitive information in logs.",
+        "This approach does not remove the need for segmentation, physical safeguards, secure software or recovery. It complements these capabilities. A central decision service also introduces dependency and concentration risk, so its failure behavior must be explicitly designed and rehearsed."
+      ],"callout":"Design principle: a permitted action is a bounded relationship between an actor, a resource and a purpose."},
+      {"id":"crypto-agility","heading":"02 / Design for cryptographic change","paragraphs":[
+        "The future of cryptography is uncertain. Instead of predicting when a particular primitive will become unsuitable, the proposed architecture makes change manageable. Maintain a conceptual inventory connecting protection mechanisms to the data they protect, the software that depends on them and the parties responsible for migration.",
+        "Consider a fictional estate of 120 protected service relationships. In an illustrative inventory, 72 have a documented protection configuration and migration owner, 30 have incomplete records and 18 are unclassified. The documented fraction is 72 divided by 120, or 60 percent. That is an inventory-coverage metric, not a measurement of cryptographic strength or security.",
+        "Migration choices must account for interoperability, data lifetime, resource constraints and obligations governing the environment. Algorithm replacement alone does not establish security. Real deployments require reviewed standards, current implementation guidance, appropriate testing and qualified assessment. This paper deliberately makes no prediction about future attack capability or algorithm timelines."
+      ],"callout":"Illustrative metric: 60% documented inventory coverage leaves 48 relationships requiring further classification."},
+      {"id":"resilience","heading":"03 / Demonstrate recovery, not just prevention","paragraphs":[
+        "When a trust decision or software component fails, the intended architecture limits the scope of the failure and supports an intentional recovery path. Identify the services that must remain available, the dependencies required to restore them and the conditions under which degraded operation is acceptable.",
+        "Evaluate the design with authorized, controlled exercises: expired identities, unavailable policy services, revoked access and recovery of an isolated dependency. Define the intended outcome of each exercise and record whether it was achieved. Test the ability to restore trusted service, not merely whether an alert was observed.",
+        "A future security program should be judged on the quality of its evidence as well as its controls. Maintain ownership of exceptions, make their expiry visible and avoid making broad assurances from a single successful exercise. The reference architecture is a conceptual planning aid and does not establish compliance, security certification or verified protection."
+      ],"callout":"Validation gate: demonstrate that denied authority stays denied and recovery meets the reviewed operational objective."}
+    ]
+  },
+  {
+    "slug": "compute-without-boundaries",
+    "topic": "Distributed infrastructure",
+    "color": "#84e5df",
+    "title": "Compute without boundaries",
+    "subtitle": "A workload placement framework for the cloud-edge continuum of 2036.",
+    "abstract": "Future platforms may coordinate computing across local devices, edge facilities and cloud regions. This paper proposes a placement decision model that treats latency, capacity, data constraints and resilience as first-class design requirements.",
+    "art": "/technology/edge-computing.webp",
+    "alt": "Concept illustration of future distributed edge computing",
+    "related": "/technology/edge-computing",
+    "relatedLabel": "Explore edge computing",
+    "keywords": ["edge", "cloud", "workload", "latency", "capacity", "distributed", "resilience"],
+    "thesis": "Place each workload where its constraints can be met, not where infrastructure happens to be available.",
+    "sections": [
+      {"id":"placement","heading":"01 / From locations to placement decisions","paragraphs":[
+        "Consider a possible 2036 computing environment in which different classes of work can execute at a device, in a nearby facility or in a regional cloud. The objective is not to move every application to the edge. It is to separate the requirements of each workload from a predetermined hosting location.",
+        "A proposed placement contract describes maximum acceptable response time, required processing capacity, data handling boundaries, dependencies, and the behavior required during disruption. Compare candidate locations against mandatory constraints before ranking their relative suitability. A convenient candidate that violates a mandatory boundary should not be treated as valid.",
+        "Workload mobility can create its own complexity: data transfer, state consistency, operational ownership and divergent runtime environments. Some applications benefit from a stable placement instead. The architecture should make movement a deliberate option, not an assumption that all applications can migrate seamlessly."
+      ],"callout":"Design principle: first satisfy hard constraints; then compare the viable alternatives."},
+      {"id":"latency-model","heading":"02 / An illustrative placement model","paragraphs":[
+        "Imagine a workload with a 60 millisecond response-time budget and a minimum capacity of 80 requests per second. Three fictional candidates are available. A local node has 12 milliseconds of network delay, 18 milliseconds of processing time and capacity of 60 requests per second. An edge facility has 20 milliseconds of network delay, 22 milliseconds of processing time and capacity of 100. A remote region has 45 milliseconds of network delay, 20 milliseconds of processing time and capacity of 180.",
+        "Under the simplified assumption that response time equals network delay plus processing time, their respective response times are 30, 42 and 65 milliseconds. The local node fails the capacity constraint, the remote region fails the response-time constraint, and the edge facility meets both. The edge facility is the only viable candidate in this example, not a universal recommendation.",
+        "The model excludes queuing, shared dependency latency, burst behavior, retransmission and failure effects; it also holds capacity constant. Real evaluations need observed distributions, load profiles, data-policy constraints and realistic disruption scenarios. Change the input assumptions and the result may change."
+      ],"callout":"Illustrative feasibility: local 30 ms / 60 req/s; edge 42 ms / 100 req/s; remote 65 ms / 180 req/s. Only edge satisfies both modeled thresholds."},
+      {"id":"validation","heading":"03 / Make placement reversible and observable","paragraphs":[
+        "Define responsibility for each placement decision and the operational signals that would justify reconsideration. Record the constraints used, the candidate evaluated and the expected outcome. Avoid allowing a transient measurement to trigger frequent relocation when the cost of moving state exceeds the benefit.",
+        "Validate representative workflows under normal demand and impaired dependencies. Compare measured response-time distributions, capacity under stress, restoration behavior and operational effort. Energy, cost and data handling should be considered in context; a shorter network path does not by itself establish lower energy consumption or better reliability.",
+        "Introduce changes through controlled experiments and documented acceptance criteria. When an application cannot meet its constraints, expose that fact rather than shifting workload into an unsuitable environment. The design goal is a transparent decision process, not an assertion that all computing will become location independent."
+      ],"callout":"Validation gate: treat a placement as provisional until measured behavior and recovery meet the workload contract."}
+    ]
+  }
+]

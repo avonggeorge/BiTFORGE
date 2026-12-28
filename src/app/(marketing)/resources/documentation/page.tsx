@@ -1,3 +1,12 @@
-import Page from "@/components/templates/Page";
-export const metadata={title:"Documentation",description:"Technical documentation will be published alongside confirmed products and integrations."};
-export default function Route(){return <Page path="/resources/documentation"/>}
+import Link from "next/link";
+import Documentation from "@/experiences/resources/documentation/Documentation";
+import "@/experiences/services/services.css";
+import "@/experiences/resources/documentation/documentation.css";
+export const metadata={title:"Documentation",description:"Explore BiTFORGE platform guides, actual API contracts and an interactive developer playground."};
+export default function DocumentationPage(){return <div className="bf-services bf-docs">
+ <section className="doc-hero" aria-labelledby="doc-title"><div className="doc-hero-inner"><div><nav className="bf-s-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/resources">Resources</Link><span aria-hidden="true">/</span><span aria-current="page">Documentation</span></nav><p className="doc-kicker">Developer documentation</p><h1 id="doc-title">Precision begins <em>with understanding.</em></h1><p className="doc-lead">Explore how the platform works, integrate with confidence and turn technical knowledge into dependable systems.</p><div className="doc-actions"><a href="#guide-library" className="bf-s-primary">Browse the guides ↓</a><a href="#api-playground" className="doc-link">Try the API playground ↗</a></div></div>
+ <div className="doc-hero-panel"><header><span><i/>Platform reference</span><span>Current implementation</span></header><div className="doc-topology"><div className="doc-topology-node"><span>01 / Interface</span><strong>Web application</strong><small>Next.js · App Router</small></div><div className="doc-topology-connector" aria-hidden="true"><i/></div><div className="doc-topology-split"><a href="#api-playground"><span>GET</span><strong>/api/health</strong><small>Read-only liveness</small></a><a href="#api-playground"><span>POST</span><strong>/api/v1/contact</strong><small>Validated inquiry write</small></a></div><div className="doc-topology-connector right" aria-hidden="true"><i/></div><div className="doc-topology-foot"><span>Persistence · Prisma</span><span>Rate-limit boundary</span></div></div><footer><span>2 documented endpoints</span><span>6 technical guides</span></footer></div>
+ </div></section>
+ <Documentation/>
+ <section className="doc-section doc-final"><div><p className="doc-kicker">Build together</p><h2>Need a deeper integration?</h2><p>Discuss your goals, operating environment and technical requirements with BiTFORGE.</p></div><Link href="/contact/contact-us" className="bf-s-primary">Contact us ↗</Link></section>
+ <nav className="doc-section doc-bottom" aria-label="Resource page navigation"><Link href="/resources/case-studies" className="doc-link">← Case Studies</Link><Link href="/resources/white-papers" className="doc-link">Next · White Papers →</Link></nav></div>;}

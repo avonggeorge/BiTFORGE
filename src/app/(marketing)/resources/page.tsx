@@ -1,3 +1,21 @@
-import Page from "@/components/templates/Page";
-export const metadata={title:"Resources",description:"Explore the BiTFORGE resources ecosystem."};
-export default function Route(){return <Page path="/resources"/>}
+import Image from "next/image";
+import Link from "next/link";
+import ResourceDirectory from "@/experiences/resources/ResourceDirectory";
+import {briefs} from "@/experiences/resources/directory";
+import "@/experiences/services/services.css";
+import "@/experiences/resources/resources.css";
+export const metadata={title:"Resources",description:"Explore BiTFORGE's knowledge hub, engineering briefings and resource channels for technical learning, research and innovation."};
+export default function Resources(){return <div className="bf-services bf-resources">
+ <section className="resource-hero" aria-labelledby="resource-title"><div className="resource-hero-inner">
+ <div className="resource-copy"><nav className="bf-s-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Resources</span></nav>
+ <p className="resource-kicker">BiTFORGE knowledge hub</p><h1 id="resource-title">Ideas engineered <em>for tomorrow.</em></h1><p className="resource-lead">Explore perspectives, practical knowledge and the questions shaping the next decade of technology.</p>
+ <div className="resource-actions"><a className="bf-s-primary" href="#directory">Explore resources <span aria-hidden="true">↓</span></a><a className="resource-link" href="#briefings">Read engineering briefings ↗</a></div></div>
+ <figure className="resource-hero-image"><Image src="/resources/overview.webp" width={1536} height={1024} alt="Concept illustration of a futuristic research archive with luminous data structures." priority unoptimized/><figcaption>Knowledge infrastructure · 2036 concept</figcaption></figure>
+ </div></section>
+ <section id="briefings" className="resource-section resource-briefings" aria-labelledby="briefings-title"><div className="resource-section-head"><div><p className="resource-kicker">Engineering briefings</p><h2 id="briefings-title">Think beyond the implementation.</h2></div><p>Three original short perspectives on engineering for tomorrow. Explore the thinking behind resilient infrastructure, intelligent systems and security.</p></div>
+ <div className="resource-brief-grid">{briefs.map(b=><article className="resource-brief" key={b.id} style={{"--resource-color":b.color} as React.CSSProperties}><Image src={b.image} width={1536} height={1024} alt={b.alt} unoptimized/><div className="resource-brief-body"><p className="resource-kicker">{b.label}</p><h3>{b.title}</h3><p>{b.question}</p><details><summary>Read briefing <span aria-hidden="true">+</span></summary><div className="resource-brief-content">{b.paragraphs.map(p=><p key={p}>{p}</p>)}<Link className="resource-link" href={b.href}>{b.link} ↗</Link></div></details></div></article>)}</div></section>
+ <ResourceDirectory/>
+ <section className="resource-section resource-principles" aria-labelledby="resource-principles-title"><div><p className="resource-kicker">Our editorial approach</p><h2 id="resource-principles-title">Useful knowledge.<br/>Responsible claims.</h2></div><div><p>We aim to share practical thinking that helps people understand technology, evaluate trade-offs and make informed decisions.</p><p>Case studies should reflect verified outcomes and appropriate approvals. Research, product documentation, published media and event information will be released when ready. Conceptual scenarios are identified as such.</p><Link className="resource-link" href="/company/values">Explore our values ↗</Link></div></section>
+ <section className="resource-section resource-cta" aria-labelledby="resource-cta-title"><div><p className="resource-kicker">Keep exploring</p><h2 id="resource-cta-title">Curiosity is where progress begins.</h2><p>Have a question, a technical challenge or an idea worth investigating?</p></div><div className="resource-actions"><Link className="bf-s-primary" href="/contact/contact-us">Start a conversation <span aria-hidden="true">↗</span></Link><Link className="resource-link" href="/technology">Explore technology ↗</Link></div></section>
+ <nav className="resource-section resource-bottom" aria-label="Resource page navigation"><Link href="/company/global-presence" className="resource-link">← Global presence</Link><Link href="/resources/blog" className="resource-link">Next · Blog →</Link></nav>
+ </div>;}

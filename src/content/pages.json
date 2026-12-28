@@ -437,28 +437,28 @@
     "title": "Events",
     "path": "/resources/events",
     "group": "Resources",
-    "summary": "Confirmed event details and registration information will appear here.",
+    "summary": "Explore proposed learning sessions, draft agendas and future confirmed event information.",
     "scene": 62
   },
   {
     "title": "Careers",
     "path": "/careers",
     "group": "Careers",
-    "summary": "Explore the BiTFORGE careers ecosystem.",
+    "summary": "Explore engineering career pathways, self-guided preparation projects and BiTFORGE’s future working principles.",
     "scene": 63
   },
   {
     "title": "Open Positions",
     "path": "/careers/open-positions",
     "group": "Careers",
-    "summary": "No verified vacancies are supplied. Recruitment inquiries can be submitted through contact.",
+    "summary": "Browse approved vacancies when published and explore illustrative engineering role profiles.",
     "scene": 64
   },
   {
     "title": "Internship Program",
     "path": "/careers/internship",
     "group": "Careers",
-    "summary": "Program dates and eligibility require approval before applications open.",
+    "summary": "Explore the proposed Future Engineers Program, interactive self-guided engineering labs and internship intake status.",
     "scene": 65
   },
   {
@@ -472,21 +472,21 @@
     "title": "Benefits",
     "path": "/careers/benefits",
     "group": "Careers",
-    "summary": "Employment benefits will be disclosed with approved role information.",
+    "summary": "Beyond the Paycheck: explore proposed future-of-work benefits themes and a personalized benefits discussion guide. Employment terms are not yet published.",
     "scene": 67
   },
   {
     "title": "Culture",
     "path": "/careers/culture",
     "group": "Careers",
-    "summary": "We emphasize thoughtful engineering, collaboration and continuous improvement.",
+    "summary": "The DNA of BiTFORGE: proposed engineering culture, working principles and an interactive engineering decision lab.",
     "scene": 68
   },
   {
     "title": "Life at BiTFORGE",
     "path": "/careers/life-at-bitforge",
     "group": "Careers",
-    "summary": "Explore the engineering principles behind the BiTFORGE working culture.",
+    "summary": "A Day in Tomorrow: explore a fictional 2036 engineering workplace and five moments of collaboration, innovation and learning.",
     "scene": 69
   },
   {

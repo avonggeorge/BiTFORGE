@@ -1,0 +1,83 @@
+.bf-internship{--fi-ink:#f3f7ff;--fi-muted:#bfc9da;--fi-track:#c8b8ff;--fi-line:#a5b6e02b;background:#0a0e19;color:var(--fi-ink);overflow:clip}
+.bf-internship .fi-wrap{width:min(88%,1480px);margin-inline:auto}
+.bf-internship :is(h1,h2,h3){font-weight:460;letter-spacing:-.045em;line-height:1.1}
+.bf-internship h1{font-size:clamp(3.1rem,6vw,6.8rem);line-height:1.03;overflow-wrap:break-word}
+.bf-internship h2{font-size:clamp(2.12rem,3.8vw,4.2rem)}
+.bf-internship h3{font-size:clamp(1.25rem,1.8vw,1.9rem)}
+.bf-internship p{font-size:.98rem;line-height:1.65;color:var(--fi-muted)}
+.bf-internship h1 em{font-style:normal;font-weight:650;background:linear-gradient(110deg,#c6bbff,#a9dbff 55%,#93e9eb);background-clip:text;-webkit-text-fill-color:transparent}
+.bf-internship .fi-kicker{font-size:.75rem;letter-spacing:.14em;font-weight:650;text-transform:uppercase;color:var(--fi-track);margin-bottom:13px}
+.bf-internship nav{position:static;background:none;max-height:none;overflow:visible}
+.bf-internship nav.bf-s-crumbs{padding:0;width:auto}
+.bf-internship .fi-hero{position:relative;isolation:isolate;min-height:clamp(600px,74vh,860px);display:flex;background:#141c2e}
+.bf-internship .fi-art,.bf-internship .fi-shade{position:absolute;inset:0;z-index:-3}
+.bf-internship .fi-art img{object-fit:cover;object-position:65% center}
+.bf-internship .fi-shade{z-index:-2;background:linear-gradient(90deg,#080e1cf7,#080e1cdd 30%,#080e1c80 54%,#080e1c0b 83%),linear-gradient(0deg,#0a0e19f5,transparent 37%,transparent 75%,#0a0e197a)}
+.bf-internship .fi-hero-inner{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(25px,4vw,52px) 0 24px}
+.bf-internship .fi-copy{max-width:910px;padding:clamp(35px,5vw,75px) 0}
+.bf-internship .fi-lead{max-width:620px;font-size:clamp(1.02rem,1.4vw,1.25rem);margin-top:23px}
+.bf-internship .fi-hero-note{font-size:.78rem;border-top:1px solid var(--fi-line);padding-top:17px}
+.bf-internship .fi-actions,.bf-internship .fi-step-actions{display:flex;flex-wrap:wrap;gap:12px 15px;align-items:center}
+.bf-internship .fi-copy .fi-actions{margin-top:24px}
+.bf-internship .fi-primary,.bf-internship .fi-secondary{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:4px;border:1px solid #c7b2efb0;background:linear-gradient(110deg,#cbbdff,#a7e5ef);color:#152036;font:inherit;font-size:.9rem;font-weight:650;text-align:center;cursor:pointer;line-height:1.4;max-width:100%}
+.bf-internship .fi-secondary{background:#101a2bc2;color:var(--fi-ink);border-color:#a8b7df60;font-weight:500}
+.bf-internship .fi-primary:hover{background:#d9ceff}
+.bf-internship .fi-secondary:hover:not(:disabled){background:#27354f}
+.bf-internship .fi-link{display:inline-block;color:var(--fi-track);font:inherit;font-size:.9rem;line-height:1.45;border:0;border-bottom:1px solid currentColor;background:none;padding:0 0 3px;cursor:pointer;width:fit-content}
+.bf-internship button:disabled{cursor:not-allowed;opacity:.44}
+.bf-internship :focus-visible{outline:2px solid #b8e2ff;outline-offset:3px}
+.bf-internship .fi-intake,.bf-internship .fi-vision,.bf-internship .fi-lab,.bf-internship .fi-faq,.bf-internship .fi-cta{padding:clamp(42px,6vw,86px) 0;border-bottom:1px solid var(--fi-line);scroll-margin-top:90px}
+.bf-internship .fi-intake{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:25px}
+.bf-internship .fi-intake h2{font-size:clamp(1.8rem,3vw,3.2rem)}
+.bf-internship .fi-intake p:not(.fi-kicker){margin-top:15px;max-width:780px}
+.bf-internship .fi-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:25px;align-items:end;margin-bottom:32px}
+.bf-internship .fi-head>p{max-width:560px}
+.bf-internship .fi-vision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bf-internship .fi-vision-grid article{padding:24px 12px 12px 0;border-top:1px solid var(--fi-line)}
+.bf-internship .fi-vision-grid p{margin-top:13px}
+.bf-internship .fi-tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.bf-internship .fi-tracks button{display:grid;grid-template-columns:8px minmax(0,1fr) 16px;align-items:center;gap:10px;text-align:left;padding:14px 15px;background:#111c2b;border:1px solid var(--fi-line);border-radius:4px;color:var(--fi-ink);font:inherit;font-size:.9rem;cursor:pointer}
+.bf-internship .fi-tracks button i{width:8px;height:8px;border-radius:100%;background:var(--fi-button)}
+.bf-internship .fi-tracks button span{color:var(--fi-button)}
+.bf-internship .fi-tracks button[aria-pressed=true]{background:color-mix(in srgb,var(--fi-button) 12%,#111c2b);border-color:var(--fi-button)}
+.bf-internship .fi-workspace{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:1px solid var(--fi-line);background:#111b2a;overflow:hidden}
+.bf-internship .fi-workspace-art{min-height:420px;position:relative;isolation:isolate;display:flex;align-items:end}
+.bf-internship .fi-workspace-art img{object-fit:cover;z-index:-3}
+.bf-internship .fi-workspace-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#090f1bf6,#090f1b95 30%,transparent 77%)}
+.bf-internship .fi-workspace-label{padding:clamp(20px,3vw,40px);width:100%}
+.bf-internship .fi-workspace-label h3{font-size:clamp(1.65rem,2.6vw,3rem);color:#f6f8ff}
+.bf-internship .fi-workspace-label p{margin:11px 0 18px}
+.bf-internship .fi-workspace-content{padding:clamp(18px,3vw,38px);min-width:0}
+.bf-internship .fi-progress-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bf-internship .fi-progress-head p,.bf-internship .fi-progress-head span{font-size:.82rem}
+.bf-internship .fi-progress-head span{color:var(--fi-track);font-variant-numeric:tabular-nums}
+.bf-internship .fi-progress{height:5px;background:#29374f;margin-top:9px;overflow:hidden;border-radius:4px}
+.bf-internship .fi-progress span{display:block;height:100%;background:var(--fi-track);transition:width .25s}
+.bf-internship .fi-milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:22px 0}
+.bf-internship .fi-milestones button{display:grid;justify-items:start;gap:8px;padding:11px 8px 9px;border:1px solid var(--fi-line);border-radius:4px;color:var(--fi-muted);font:inherit;font-size:.77rem;text-align:left;background:#101827;cursor:pointer}
+.bf-internship .fi-milestones button span{color:var(--fi-track);font-weight:650;font-size:1.1rem}
+.bf-internship .fi-milestones button[aria-pressed=true]{border-color:var(--fi-track);color:var(--fi-ink);background:color-mix(in srgb,var(--fi-track) 10%,#101827)}
+.bf-internship .fi-step{min-height:200px}
+.bf-internship .fi-step>p{margin-top:12px}
+.bf-internship .fi-evidence{border-left:2px solid var(--fi-track);background:#1a2a3b;padding:12px 14px;margin:18px 0;color:var(--fi-ink)}
+.bf-internship .fi-evidence strong{font-size:.8rem;color:var(--fi-track);font-weight:650}
+.bf-internship .fi-evidence p{font-size:.92rem;margin-top:4px}
+.bf-internship .fi-check{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:var(--fi-muted);font-size:.85rem;line-height:1.5}
+.bf-internship .fi-check input{width:19px;height:19px;flex:none;accent-color:var(--fi-track)}
+.bf-internship .fi-step-actions{justify-content:space-between}
+.bf-internship .fi-lab-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:20px}
+.bf-internship .fi-lab-foot>p{max-width:620px;font-size:.86rem}
+.bf-internship .fi-faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,5vw,70px)}
+.bf-internship .fi-faq>div:first-child>p:last-child{margin-top:15px}
+.bf-internship .fi-faq details{border-bottom:1px solid var(--fi-line);padding:17px 0}
+.bf-internship .fi-faq details:first-child{border-top:1px solid var(--fi-line)}
+.bf-internship .fi-faq summary{cursor:pointer;color:var(--fi-ink);font-size:1.04rem}
+.bf-internship .fi-faq details p{padding:13px 0 3px}
+.bf-internship .fi-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);align-items:center;gap:30px}
+.bf-internship .fi-cta p{max-width:700px;margin-top:14px}
+.bf-internship .fi-cta .fi-actions{justify-content:flex-end}
+.bf-internship .fi-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:25px 0 44px}
+@media(max-width:1050px){.bf-internship .fi-workspace{grid-template-columns:1fr}.bf-internship .fi-workspace-art{min-height:280px}.bf-internship .fi-step{min-height:0}.bf-internship .fi-cta .fi-actions{justify-content:flex-start}}
+@media(max-width:760px){.bf-internship .fi-wrap{width:91%}.bf-internship .fi-hero{min-height:620px}.bf-internship .fi-art img{object-position:69% center}.bf-internship .fi-shade{background:linear-gradient(90deg,#080e1cf4,#080e1caa 65%,#080e1c69),linear-gradient(0deg,#0a0e19f5,transparent 52%)}.bf-internship .fi-head,.bf-internship .fi-intake,.bf-internship .fi-vision-grid,.bf-internship .fi-faq,.bf-internship .fi-cta{grid-template-columns:1fr}.bf-internship .fi-intake>a{justify-self:start}.bf-internship .fi-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.bf-internship .fi-workspace-art{min-height:260px}.bf-internship .fi-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}.bf-internship .fi-step-actions button{flex:1 1 110px}}
+@media(max-width:380px){.bf-internship .fi-tracks{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bf-internship *{animation:none!important;transition:none!important}}

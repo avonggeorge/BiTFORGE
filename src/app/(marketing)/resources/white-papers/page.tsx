@@ -1,3 +1,14 @@
-import Page from "@/components/templates/Page";
-export const metadata={title:"White Papers",description:"A channel for approved technical and strategic publications."};
-export default function Route(){return <Page path="/resources/white-papers"/>}
+import Image from "next/image";
+import Link from "next/link";
+import PaperDirectory from "@/experiences/resources/whitepapers/PaperDirectory";
+import {papers,coverPath,paperPath,pdfPath} from "@/experiences/resources/whitepapers/papers";
+import "@/experiences/services/services.css";
+import "@/experiences/resources/whitepapers/whitepapers.css";
+export const metadata={title:"White Papers",description:"Original BiTFORGE conceptual technology white papers exploring strategic engineering and architectural decisions for 2036."};
+export default function WhitePapers(){return <div className="bf-services bf-whitepapers">
+ <section className="wp-hero"><div className="wp-hero-inner"><div className="wp-hero-copy"><nav className="bf-s-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/resources">Resources</Link><span aria-hidden="true">/</span><span aria-current="page">White Papers</span></nav><p className="wp-kicker">White papers · 2036 design horizon</p><h1>Foresight becomes <em>engineering.</em></h1><p className="wp-lead">Consider the architectures, decisions and trade-offs that could shape the next decade of technology.</p><div className="wp-actions"><a className="bf-s-primary" href="#publications">Explore publications ↓</a><Link className="wp-link" href={paperPath(papers[0].slug)}>Read the featured paper ↗</Link></div><p className="wp-hero-note">Conceptual design perspectives, not peer-reviewed research, verified outcomes or predictions.</p></div>
+ <div className="wp-shelf" aria-label="Featured white papers"><div className="wp-shelf-glow" aria-hidden="true"/>{papers.map((p,i)=><Link key={p.slug} href={paperPath(p.slug)} className={"wp-shelf-cover wp-shelf-"+i} aria-label={"Read "+p.title}><Image src={coverPath(p.slug)} alt={"Cover: "+p.title} width={804} height={1137} priority={i===0} unoptimized/></Link>)}</div></div></section>
+ <section className="wp-section wp-feature" aria-labelledby="wp-feature-title"><div><p className="wp-kicker">Featured perspective · {papers[0].topic}</p><h2 id="wp-feature-title">{papers[0].title}.</h2></div><div><p>{papers[0].abstract}</p><div className="wp-actions"><Link className="wp-link" href={paperPath(papers[0].slug)}>Read the white paper ↗</Link><a className="wp-download" href={pdfPath(papers[0].slug)} download>Download PDF ↓</a></div></div></section>
+ <PaperDirectory/>
+ <section className="wp-section wp-editorial"><div><p className="wp-kicker">Editorial approach</p><h2>Ideas, with their assumptions visible.</h2><p>Each publication separates a proposed architecture from its illustrative example and validation criteria. The papers are original conceptual perspectives, not claims of research results or guaranteed capabilities.</p></div><Link className="bf-s-primary" href="/contact/contact-us">Discuss a technical challenge ↗</Link></section>
+ <nav className="wp-section wp-bottom" aria-label="Resource page navigation"><Link href="/resources/documentation" className="wp-link">← Documentation</Link><Link href="/resources/research-papers" className="wp-link">Next · Research Papers →</Link></nav></div>;}

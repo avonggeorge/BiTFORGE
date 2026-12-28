@@ -1,3 +1,18 @@
-import Page from "@/components/templates/Page";
-export const metadata={title:"Global Presence",description:"Contact our team to discuss service availability and project locations. Office listings require confirmation."};
-export default function Route(){return <Page path="/company/global-presence"/>}
+import Link from "next/link";
+import PresenceExplorer from "@/experiences/company/presence/PresenceExplorer";
+import "@/experiences/services/services.css";
+import "@/experiences/company/presence/presence.css";
+export const metadata={title:"Global Presence",description:"Explore BiTFORGE's Nigeria-rooted vision for future international technology collaboration and discuss project availability."};
+const principles=[
+ {title:"Local context.",text:"Start with the people, infrastructure, regulations, languages and operational realities of each environment."},
+ {title:"Shared engineering.",text:"Combine software, infrastructure and operations expertise through appropriate delivery and research relationships."},
+ {title:"Responsible expansion.",text:"Evaluate feasibility, data protection, local requirements, support capacity and long-term sustainability before commitments."},
+];
+export default function GlobalPresence(){return <div className="bf-services bf-presence">
+ <PresenceExplorer/>
+ <section className="presence-section presence-origins" aria-labelledby="presence-origin-title"><div><p className="presence-label">Our starting point</p><h2 id="presence-origin-title">Rooted in Nigeria.<br/>Open to the world.</h2></div><div><p>BiTFORGE’s vision begins with locally relevant technology and an understanding of the challenges organizations face in Nigeria. From that foundation, we aspire to develop relationships that bring engineering expertise and practical innovation across regions.</p><p>International locations on the globe are examples for exploring possible collaboration. They do not represent confirmed offices, active networks or guaranteed service availability.</p><Link className="presence-link" href="/contact/global-offices">Discuss office and location information ↗</Link></div></section>
+ <section className="presence-section" aria-labelledby="presence-approach-title"><div className="presence-region-head"><div><p className="presence-label">How we would grow</p><h2 id="presence-approach-title">Global perspective.<br/>Local responsibility.</h2></div><p>Our proposed approach is capability-led rather than geography-led. Expansion should follow real demand, appropriate partnerships and validated delivery readiness.</p></div><div className="presence-principles">{principles.map(p=><article key={p.title}><h3>{p.title}</h3><p>{p.text}</p></article>)}</div><Link className="presence-link" href="/company/partnerships">Explore prospective partnerships ↗</Link></section>
+ <section className="presence-section presence-future" aria-labelledby="presence-future-title"><div><p className="presence-label">Toward 2036</p><h2 id="presence-future-title">A connected engineering ecosystem.</h2></div><div><p>Imagine a future where regional engineering teams, research collaborators and organizations can build secure, resilient systems together. This is our ambition, not a scheduled rollout or commitment to operate in any specific market.</p><Link className="presence-link" href="/company/mission-vision">Explore our mission & vision ↗</Link></div></section>
+ <section className="presence-section presence-cta" aria-labelledby="presence-cta-title"><div><p className="presence-label">Start a conversation</p><h2 id="presence-cta-title">Where could we build together?</h2><p>Tell us where your project is based and what you want to achieve. We can discuss scope and delivery feasibility.</p></div><div className="presence-actions"><Link href="/contact/contact-us" className="bf-s-primary">Get in touch <span aria-hidden="true">↗</span></Link><Link href="/contact/partnership-inquiry" className="presence-link">Partnership inquiry ↗</Link></div></section>
+ <nav className="presence-section presence-bottom" aria-label="Company page navigation"><Link className="presence-link" href="/company/partnerships">← Partnerships</Link><Link className="presence-link" href="/company">Company overview</Link><Link className="presence-link" href="/resources">Next · Resources →</Link></nav>
+ </div>;}

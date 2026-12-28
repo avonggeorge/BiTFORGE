@@ -1,3 +1,18 @@
-import Page from "@/components/templates/Page";
-export const metadata={title:"Case Studies",description:"Verified project outcomes will be published only with approval."};
-export default function Route(){return <Page path="/resources/case-studies"/>}
+import Image from "next/image";
+import Link from "next/link";
+import CaseExplorer from "@/experiences/resources/cases/CaseExplorer";
+import "@/experiences/services/services.css";
+import "@/experiences/resources/cases/cases.css";
+export const metadata={title:"Case Studies",description:"Explore illustrative BiTFORGE engineering case studies through interactive architecture walkthroughs and hypothetical performance models."};
+const phases=[{name:"Understand the challenge.",text:"Identify the outcome to protect, the constraints, dependencies and people affected."},{name:"Design and model.",text:"Develop alternatives, make assumptions explicit and explore performance under different conditions."},{name:"Validate before deployment.",text:"Test with appropriate data, realistic conditions and acceptance criteria; review operational readiness."},{name:"Measure and learn.",text:"Use approved evidence to compare outcomes, record lessons and identify improvements."}];
+export default function CaseStudies(){return <div className="bf-services bf-cases">
+ <section className="case-hero" aria-labelledby="case-title"><div className="case-hero-inner"><div className="case-copy">
+ <nav className="bf-s-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/resources">Resources</Link><span aria-hidden="true">/</span><span aria-current="page">Case studies</span></nav>
+ <p className="case-kicker">Case studies</p><h1 id="case-title">Engineering ideas <em>into impact.</em></h1><p className="case-lead">Follow the thinking behind better systems: from the challenge, through architecture, to the conditions that determine outcomes.</p><div className="case-actions"><a href="#case-explorer" className="bf-s-primary">Explore engineering scenarios <span aria-hidden="true">↓</span></a><Link href="/contact/request-demo" className="case-link">Discuss your project ↗</Link></div>
+ </div><figure className="case-hero-image"><Image src="/resources/cases/validation-lab.webp" width={1536} height={1024} alt="Concept illustration of a futuristic engineering validation laboratory with interconnected physical test rigs." priority unoptimized/><figcaption>Engineering validation · 2036 concept illustration</figcaption></figure></div></section>
+ <section className="case-section case-intro" aria-labelledby="case-intro-title"><div><p className="case-kicker">Illustrative portfolio</p><h2 id="case-intro-title">The challenge matters.<br/>The evidence matters more.</h2></div><div><p>These scenarios explore how BiTFORGE’s engineering disciplines could address practical challenges. They are fictional design studies with transparent assumptions, not descriptions of completed client engagements.</p><p>Verified case studies and client-approved outcomes may be added when supporting evidence and permission are available.</p></div></section>
+ <CaseExplorer/>
+ <section className="case-section" aria-labelledby="case-method-title"><div className="case-head"><div><p className="case-kicker">Engineering methodology</p><h2 id="case-method-title">From intention to evidence.</h2></div><p>Every proposed design should be validated against real needs before its results are claimed.</p></div><div className="case-method">{phases.map(p=><article key={p.name}><h3>{p.name}</h3><p>{p.text}</p></article>)}</div></section>
+ <section className="case-section case-cta" aria-labelledby="case-cta-title"><div><p className="case-kicker">Your next challenge</p><h2 id="case-cta-title">What should we engineer together?</h2><p>Bring your goals, constraints and the outcomes you want to achieve.</p></div><Link className="bf-s-primary" href="/contact/contact-us">Start a conversation <span aria-hidden="true">↗</span></Link></section>
+ <nav className="case-section case-bottom" aria-label="Resource page navigation"><Link href="/resources/blog" className="case-link">← Blog</Link><Link href="/resources/documentation" className="case-link">Next · Documentation →</Link></nav>
+ </div>}

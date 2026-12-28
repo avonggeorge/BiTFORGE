@@ -1,0 +1,236 @@
+[
+  {
+    "slug": "intelligence-with-oversight",
+    "title": "Intelligence with oversight",
+    "topic": "Artificial intelligence",
+    "color": "#c0aaff",
+    "image": "/technology/artificial-intelligence.webp",
+    "description": "Follow a future-facing inference pipeline, from validated inputs to a decision that can be reviewed by a human.",
+    "related": "/technology/artificial-intelligence",
+    "relatedLabel": "Explore artificial intelligence",
+    "study": "/resources/research-papers/classification-thresholds",
+    "duration": 24,
+    "chapters": [
+      {
+        "title": "Start with evidence",
+        "lines": [
+          "Validate inputs before",
+          "they reach the model."
+        ],
+        "transcript": "An intelligent system begins with appropriate, validated inputs. Bad data can undermine even a capable model.",
+        "nodes": [
+          "Validate",
+          "Infer",
+          "Evaluate",
+          "Review"
+        ]
+      },
+      {
+        "title": "Generate a candidate",
+        "lines": [
+          "Inference proposes an",
+          "output, not a final truth."
+        ],
+        "transcript": "The model generates a candidate output. An output is not inherently correct, even when it appears confident.",
+        "nodes": [
+          "Validate",
+          "Infer",
+          "Evaluate",
+          "Review"
+        ]
+      },
+      {
+        "title": "Evaluate the decision",
+        "lines": [
+          "Check uncertainty, rules",
+          "and relevant evidence."
+        ],
+        "transcript": "Evaluate the candidate against applicable rules and evidence. Uncertainty or a failed check should trigger a review rather than automatic acceptance.",
+        "nodes": [
+          "Validate",
+          "Infer",
+          "Evaluate",
+          "Review"
+        ]
+      },
+      {
+        "title": "Keep people in control",
+        "lines": [
+          "Escalate uncertain or",
+          "high-impact decisions."
+        ],
+        "transcript": "Route uncertain or high-impact decisions to a qualified reviewer. Log the outcome and improve the system using appropriate evaluation.",
+        "nodes": [
+          "Validate",
+          "Infer",
+          "Evaluate",
+          "Review"
+        ]
+      }
+    ],
+    "keywords": [
+      "AI",
+      "machine learning",
+      "inference",
+      "human oversight",
+      "evaluation",
+      "responsible AI"
+    ]
+  },
+  {
+    "slug": "trust-beyond-the-perimeter",
+    "title": "Trust beyond the perimeter",
+    "topic": "Cybersecurity",
+    "color": "#ffc98e",
+    "image": "/technology/cybersecurity.webp",
+    "description": "A conceptual access request travels through identity, policy and a resource enforcement point in a zero-trust architecture.",
+    "related": "/technology/cybersecurity",
+    "relatedLabel": "Explore cybersecurity",
+    "study": "/resources/research-papers/trust-service-resilience",
+    "duration": 24,
+    "chapters": [
+      {
+        "title": "Begin with identity",
+        "lines": [
+          "A request starts with",
+          "an authenticated identity."
+        ],
+        "transcript": "An access request begins with an authenticated identity. A network location alone is not sufficient proof of trust.",
+        "nodes": [
+          "Identity",
+          "Context",
+          "Enforce",
+          "Audit"
+        ]
+      },
+      {
+        "title": "Determine context",
+        "lines": [
+          "Evaluate the requester,",
+          "resource and device context."
+        ],
+        "transcript": "The system evaluates relevant attributes of the requester, resource and device context, subject to the organization's policy.",
+        "nodes": [
+          "Identity",
+          "Context",
+          "Enforce",
+          "Audit"
+        ]
+      },
+      {
+        "title": "Enforce a decision",
+        "lines": [
+          "Permit only the access",
+          "the policy authorizes."
+        ],
+        "transcript": "An enforcement point applies the policy decision. Denied requests do not reach the protected resource. This illustration follows a permitted request only.",
+        "nodes": [
+          "Identity",
+          "Context",
+          "Enforce",
+          "Audit"
+        ]
+      },
+      {
+        "title": "Reassess and audit",
+        "lines": [
+          "Review changing context.",
+          "Record access decisions."
+        ],
+        "transcript": "Changing context may warrant reevaluation or revocation. Record relevant access decisions with appropriate privacy controls.",
+        "nodes": [
+          "Identity",
+          "Context",
+          "Enforce",
+          "Audit"
+        ]
+      }
+    ],
+    "keywords": [
+      "zero trust",
+      "identity",
+      "policy",
+      "access",
+      "audit",
+      "security"
+    ]
+  },
+  {
+    "slug": "the-living-digital-twin",
+    "title": "The living digital twin",
+    "topic": "Digital twins",
+    "color": "#83e8da",
+    "image": "/technology/digital-twins.webp",
+    "description": "See how a conceptual physical asset, telemetry, simulation and validated engineering feedback could form a connected digital twin.",
+    "related": "/technology/digital-twins",
+    "relatedLabel": "Explore digital twins",
+    "study": "/resources/research-papers/burst-workload-queues",
+    "duration": 24,
+    "chapters": [
+      {
+        "title": "Observe the physical asset",
+        "lines": [
+          "Collect relevant signals",
+          "from a physical system."
+        ],
+        "transcript": "A physical asset produces telemetry. Data collection must be appropriate to the asset, with known measurement quality and timing.",
+        "nodes": [
+          "Asset",
+          "Telemetry",
+          "Twin",
+          "Review"
+        ]
+      },
+      {
+        "title": "Update the representation",
+        "lines": [
+          "Validate and synchronize",
+          "the digital model."
+        ],
+        "transcript": "Validate telemetry and update a digital representation. A twin is useful only to the extent that its assumptions and data are suitable.",
+        "nodes": [
+          "Asset",
+          "Telemetry",
+          "Twin",
+          "Review"
+        ]
+      },
+      {
+        "title": "Explore a scenario",
+        "lines": [
+          "Test a change in the model",
+          "before physical deployment."
+        ],
+        "transcript": "Explore a hypothetical change in the model. Simulated outcomes are not proof that the physical system will behave identically.",
+        "nodes": [
+          "Asset",
+          "Telemetry",
+          "Twin",
+          "Review"
+        ]
+      },
+      {
+        "title": "Validate before action",
+        "lines": [
+          "Review predictions before",
+          "changing the physical asset."
+        ],
+        "transcript": "An engineer reviews model outputs and appropriate real-world evidence. Approved changes can inform the asset and its future model updates.",
+        "nodes": [
+          "Asset",
+          "Telemetry",
+          "Twin",
+          "Review"
+        ]
+      }
+    ],
+    "keywords": [
+      "simulation",
+      "telemetry",
+      "physical asset",
+      "digital model",
+      "engineering feedback",
+      "digital twin"
+    ]
+  }
+]

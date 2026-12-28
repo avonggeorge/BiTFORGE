@@ -1,1 +1,12 @@
-import type {MetadataRoute} from "next";import {pages} from "@/lib/pages";export default function sitemap():MetadataRoute.Sitemap{return pages.map(p=>({url:new URL(p.path,process.env.SITE_URL||"http://localhost:3000").href}))}
+import type {MetadataRoute} from "next";
+import {pages} from "@/lib/pages";
+import {articlePath,articles} from "@/experiences/resources/blog/articles";
+import {paperPath,papers} from "@/experiences/resources/whitepapers/papers";
+import {researchPath,studies} from "@/experiences/resources/research/studies";
+import {films,filmPath} from "@/experiences/resources/videos/films";
+import {events,eventPath} from "@/experiences/resources/events/events";
+import {roleProfiles,profilePath} from "@/experiences/careers/positions";
+export default function sitemap():MetadataRoute.Sitemap{
+ const base=process.env.SITE_URL||"http://localhost:3000";
+ return [...pages.map(p=>p.path),...articles.map(a=>articlePath(a.slug)),...papers.map(p=>paperPath(p.slug)),...studies.map(s=>researchPath(s.slug)),...films.map(f=>filmPath(f.slug)),...events.map(e=>eventPath(e.slug)),...roleProfiles.map(p=>profilePath(p.slug))].map(path=>({url:new URL(path,base).href}));
+}
