@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import {randomUUID,createHmac,randomBytes} from "node:crypto";
+import {PrismaClient} from "@prisma/client";
+import {createClient} from "redis";
+import {processNotification,claimNotification} from "./notification-queue.mjs";
+
+// Require explicit opt-in and a dedicated disposable local database. Never run against production.
+const loopback = host => ["localhost","127.0.0.1","[::1]"].includes(host);
+const database = new URL(process.env.DATABASE_URL||"postgresql://localhost/invalid");
+const redisUrl = new URL(process.env.REDIS_URL||"redis://localhost");
+const base=new URL(process.argv[2]||"http://127.0.0.1:3000");
+assert.equal(process.env.BITFORGE_LIVE_TEST,"true","Set BITFORGE_LIVE_TEST=true for disposable local testing");
+assert.ok(loopback(database.hostname) && database.pathname==="/bitforge_test","Use dedicated local database bitforge_test");
+assert.ok(loopback(redisUrl.hostname) && loopback(base.hostname) && base.protocol==="http:","Loopback test services only");
+assert.equal(process.env.TRUST_PROXY_HEADERS,"true","Use TRUST_PROXY_HEADERS=true for the isolated local test server; never expose that server directly");
+const secret=process.env.RATE_LIMIT_SECRET;
+assert.ok(secret && secret.length>=32,"Test rate-limit secret must contain at least 32 characters");
+const bytes=randomBytes(3);
+const ip="10."+[...bytes].join(".");
+const key="bf:contact:"+createHmac("sha256",secret).update(ip).digest("hex");
+const db=new PrismaClient();
+const redis=createClient({url:redisUrl.href,socket:{connectTimeout:3000,reconnectStrategy:false}});
+redis.on("error",()=>{});
+const email="studio141-"+randomUUID()+"@example.invalid";
+const payload={name:"Synthetic QA",email,category:"Studio 14.1 integration test",message:"Synthetic test record; safe to delete."};
+const headers={"Content-Type":"application/json","X-Forwarded-For":ip};
+const post=body=>fetch(new URL("/api/v1/contact",base),{method:"POST",headers,body:JSON.stringify(body),signal:AbortSignal.timeout(15_000)});
+try {
+ await redis.connect();
+ assert.equal(await db.inquiry.count(),0,"Disposable test database must be empty");
+ assert.equal(await db.notificationEvent.count(),0,"Disposable test queue must be empty");
+ const ready=await fetch(new URL("/api/ready",base),{signal:AbortSignal.timeout(15_000)});
+ assert.equal(ready.status,200);assert.deepEqual(await ready.json(),{status:"ready"});
+ const accepted=await post(payload);assert.equal(accepted.status,201);assert.deepEqual(await accepted.json(),{ok:true});
+ const row=await db.inquiry.findFirst({where:{email},include:{notification:true}});
+ assert.ok(row,"API must persist to the test database");
+ assert.equal(row.status,"NEW");assert.equal(row.message,payload.message);assert.equal(row.notification?.status,"PENDING");
+ for(let i=0;i<9;i++)assert.equal((await post({name:"bad"})).status,400);
+ const rejected=await post(payload);assert.equal(rejected.status,429);assert.equal(rejected.headers.get("retry-after"),"60");
+ assert.equal(await db.inquiry.count(),1);assert.equal(await db.notificationEvent.count(),1);
+ assert.equal(await redis.get(key),"11");
+ const claims=await Promise.all([claimNotification(db),claimNotification(db)]);
+ assert.equal(claims.filter(Boolean).length,1,"Concurrent claims must not duplicate an event");
+ const claimed=claims.find(Boolean);assert.equal(claimed.id,row.notification.id);
+ // Force the synthetic lease to expire and exercise the real database claim/finalize path.
+ await db.notificationEvent.update({where:{id:claimed.id},data:{leaseUntil:new Date(Date.now()-1000)}});
+ let deliveries=0;
+ const result=await processNotification(db,async ev=>{assert.equal(ev.id,claimed.id);deliveries++;return {ok:true};});
+ assert.equal(result,"sent");assert.equal(deliveries,1);
+ const delivered=await db.notificationEvent.findUnique({where:{id:claimed.id}});
+ assert.equal(delivered.status,"SENT");assert.equal(delivered.attempts,2);assert.ok(delivered.deliveredAt);
+ assert.equal(await processNotification(db,async()=>{throw Error("must not send twice");}),"idle");
+ console.log("Live PostgreSQL/Redis integration passed: contact persistence + outbox, 429 rate limit, readiness, lease concurrency/recovery and delivery state (injected notification receiver).");
+} finally {
+ // Clean only the uniquely identified synthetic inquiry and our rate key.
+ try {await db.inquiry.deleteMany({where:{email}});} finally {
+  if(redis.isReady)await redis.del(key).catch(()=>{});
+  if(redis.isOpen)await redis.disconnect().catch(()=>{});
+  await db.$disconnect();
+ }
+}
