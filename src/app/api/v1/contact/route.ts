@@ -1,2 +1,12 @@
-import {NextResponse} from "next/server";import {z} from "zod";import {db} from "@/server/database";import {limit} from "@/server/rate-limit";
-const schema=z.object({name:z.string().trim().min(1).max(120),email:z.string().email().max(254),category:z.string().max(100),message:z.string().trim().min(10).max(4000)});export async function POST(req:Request){try{if(!await limit(req,"contact"))return NextResponse.json({error:"Rate limited"},{status:429});const raw=await req.text();if(raw.length>12000)return NextResponse.json({error:"Too large"},{status:413});const result=schema.safeParse(JSON.parse(raw));if(!result.success)return NextResponse.json({error:"Invalid input"},{status:400});await db.inquiry.create({data:result.data});return NextResponse.json({ok:true},{status:201})}catch{return NextResponse.json({error:"Unable to submit"},{status:503})}}
+import { persistInquiry } from "@/server/inquiries";
+import { limit } from "@/server/rate-limit";
+import { handleContact } from "@/server/contact-handler";
+
+export const runtime = "nodejs";
+export function POST(request: Request) {
+  return handleContact(request, {
+    enabled: process.env.CONTACT_INQUIRIES_ENABLED === "true",
+    rateLimit: req => limit(req, "contact"),
+    store: persistInquiry,
+  });
+}

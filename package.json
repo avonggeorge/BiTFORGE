@@ -9,22 +9,34 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "verify:release": "node tools/verify-release-140.mjs",
+    "db:migrate": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "db:baseline:check": "node --env-file-if-exists=.env tools/backend/check-legacy-schema.mjs",
+    "verify:backend": "node tools/backend/verify-backend.mjs",
+    "verify:backend:live": "node --env-file-if-exists=.env tools/backend/verify-live.mjs",
+    "notifications:work": "node --env-file-if-exists=.env tools/backend/notification-worker.mjs",
+    "notifications:stats": "node --env-file-if-exists=.env tools/backend/notification-stats.mjs",
+    "studio:provision": "node --env-file-if-exists=.env tools/studio/provision.mjs",
+    "verify:studio:live": "node --env-file-if-exists=.env tools/studio/verify-live.mjs"
   },
   "dependencies": {
+    "@better-auth/prisma-adapter": "1.7.32",
     "@prisma/client": "^6.0.0",
     "@react-three/drei": "^10.0.0",
     "@react-three/fiber": "^9.0.0",
     "@react-three/postprocessing": "^3.2.2",
+    "better-auth": "1.7.32",
     "framer-motion": "^12.0.0",
     "gsap": "^3.13.0",
-    "next": "^15.5.0",
+    "next": "^15.5.31",
     "postprocessing": "^6.39.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "redis": "^4.7.0",
     "three": "^0.179.0",
-    "zod": "^3.24.0"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -32,9 +44,17 @@
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.179.0",
     "autoprefixer": "^10.4.0",
-    "postcss": "^8.5.0",
+    "postcss": "^8.5.34",
     "prisma": "^6.0.0",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    },
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
   }
 }

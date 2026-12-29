@@ -3,14 +3,138 @@ generator client {
 }
 datasource db {
   provider = "postgresql"
-  url = env("DATABASE_URL")
+  url      = env("DATABASE_URL")
 }
+
+enum InquiryStatus {
+  NEW
+  REVIEWING
+  RESOLVED
+  ARCHIVED
+}
+
+enum NotificationStatus {
+  PENDING
+  SENDING
+  SENT
+  DEAD
+}
+
 model Inquiry {
-  id String @id @default(uuid())
-  name String
-  email String
-  category String
-  message String
+  id           String             @id @default(uuid())
+  name         String
+  email        String
+  category     String
+  message      String
+  status       InquiryStatus      @default(NEW)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @default(now()) @updatedAt
+  notification NotificationEvent?
+  submissionKey String?           @unique
+  assignedToId  String?
+  assignedTo    User?              @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+  @@index([assignedToId, createdAt])
+}
+
+model NotificationEvent {
+  id           String             @id @default(uuid())
+  inquiryId    String             @unique
+  inquiry      Inquiry            @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  status       NotificationStatus @default(PENDING)
+  attempts     Int                @default(0)
+  availableAt  DateTime           @default(now())
+  leaseUntil   DateTime?
+  leaseToken   String?
+  deliveredAt  DateTime?
+  lastError    String?
+  createdAt    DateTime           @default(now())
+
+  @@index([status, availableAt])
+  @@index([status, leaseUntil])
+}
+
+enum StudioRole {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+  ENGINEER
+  SUPPORT
+  CLIENT
+}
+
+model User {
+  id               String   @id
+  name             String
+  email            String   @unique
+  emailVerified    Boolean  @default(false)
+  image            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  role             StudioRole @default(CLIENT)
+  active           Boolean  @default(false)
+  authChangedAt    DateTime @default(now())
+  sessions         Session[]
+  accounts         Account[]
+  assignedInquiries Inquiry[]
+  auditEvents      StudioAuditEvent[]
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String   @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model StudioAuditEvent {
+  id         String   @id @default(uuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  targetId   String?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId, createdAt])
   @@index([createdAt])
 }

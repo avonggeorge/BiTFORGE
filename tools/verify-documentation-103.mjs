@@ -16,9 +16,14 @@ assert.deepEqual(m.searchGuides("prisma inquiry persistence").map(g=>g.id),["arc
 assert.equal(m.searchGuides("no-such-guide-xyz").length,0);
 for(const g of m.guides){assert.equal(g.steps.length,3);assert.ok(g.code.length>10);assert.ok(m.searchGuides(g.title.toUpperCase()).includes(g));}
 let mockCondition="normal",writes=0;
+process.env.CONTACT_INQUIRIES_ENABLED="true";
+const contract=load("src/lib/contact-contract.ts");
+const contactHandler=load("src/server/contact-handler.ts",{"@/lib/contact-contract":contract});
+const mockDb={inquiry:{create:async({data})=>{assert.deepEqual(data.notification,{create:{}});if(mockCondition==="unavailable")throw new Error("mock unavailable");writes++;}}};
+const inquiries=load("src/server/inquiries.ts",{"./database":{db:mockDb}});
 const handler=load("src/app/api/v1/contact/route.ts",{
- "next/server":{NextResponse:{json:(body,init)=>Response.json(body,init)}},
- "@/server/database":{db:{inquiry:{create:async()=>{if(mockCondition==="unavailable")throw new Error("mock unavailable");writes++;}}}},
+ "@/server/contact-handler":contactHandler,
+ "@/server/inquiries":inquiries,
  "@/server/rate-limit":{limit:async()=>mockCondition!=="limited"}
 });
 const bodies=[m.exampleBody, "", "{", "null", "[]","{}", JSON.stringify({name:"a",email:"a@b.com",category:"",message:"abcdefghij"}), JSON.stringify({name:"  a  ",email:"a@b.com",category:"",message:"   abcdefghij   "}), " ".repeat(12001), " ".repeat(12000)];
@@ -33,7 +38,7 @@ for(const raw of bodies)for(const condition of ["normal","limited","unavailable"
  assert.deepEqual(await actual.json(),expected.body);
  assert.equal(writes-before,expected.status===201?1:0);n++;
 }
-for(const [i,p] of m.presets.entries())assert.equal(m.simulateContact(p.body,p.condition).status,[201,400,503,429,503][i]);
+for(const [i,p] of m.presets.entries())assert.equal(m.simulateContact(p.body,p.condition).status,[201,400,400,429,503][i]);
 console.log(n+" simulator/actual-handler equivalence checks passed (mocked persistence and rate limit); six guide searches and five presets passed.");
 if(!process.argv[2])process.exit(0);
 const origin=process.argv[2];

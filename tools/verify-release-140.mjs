@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import ts from "typescript";
+import {createRequire} from "node:module";
+const require = createRequire(import.meta.url);
+function compile(path, imports={}) {
+  const {outputText}=ts.transpileModule(fs.readFileSync(path,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
+  const exports={}; new Function("exports","require",outputText)(exports,id=>imports[id]??require(id)); return exports;
+}
+const contract=compile("src/lib/contact-contract.ts");
+const {handleContact}=compile("src/server/contact-handler.ts",{"@/lib/contact-contract":contract});
+const {siteConfig}=compile("src/lib/site-config.ts");
+const payload={name:" Example ",email:"example@example.com",category:"Support",message:"A valid example inquiry."};
+let writes=0;
+const deps={enabled:true,rateLimit:async()=>true,store:async data=>{assert.equal(data.name,"Example");writes++;}};
+const request=(body,headers={"content-type":"application/json"})=>new Request("http://localhost/api/v1/contact",{method:"POST",headers,body});
+const check=async(body,status,overrides={},headers=undefined)=>{
+  const initial=writes;
+  const res=await handleContact(request(body,headers),{...deps,...overrides});
+  assert.equal(res.status,status);
+  assert.equal(res.headers.get("cache-control"),"no-store");
+  if(status===201){assert.deepEqual(await res.json(),{ok:true});assert.equal(writes,initial+1);}else assert.equal(writes,initial);
+  if(status===429)assert.equal(res.headers.get("retry-after"),"60");
+};
+const json=JSON.stringify(payload);
+await check(json,201);
+await check(json,503,{enabled:false});
+await check(json,429,{rateLimit:async()=>false});
+await check(json,503,{rateLimit:async()=>{throw Error("offline");}});
+await check(json,503,{store:async()=>{throw Error("offline");}});
+await check("{",400);
+await check("null",400);
+await check(JSON.stringify({...payload,email:"invalid"}),400);
+await check(" ".repeat(12001),413);
+await check("🌌".repeat(7000),413);
+await check(new Uint8Array([0xc3,0x28]),400);
+await check(json,400,{},{"content-type":"text/plain"});
+await check(json,413,{},{"content-type":"application/json","content-length":"50000"});
+await check(null,400);
+let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8Array(16000));},cancel(){cancelled=true;}});
+const response=await handleContact(new Request("http://localhost/api/v1/contact",{method:"POST",headers:{"content-type":"application/json"},body:stream,duplex:"half"}),deps);
+assert.equal(response.status,413);assert.equal(cancelled,true);
+assert.equal(siteConfig({}).indexable,false);
+assert.equal(siteConfig({SITE_URL:"https://example.org",SITE_INDEXABLE:"true"}).indexable,true);
+for(const url of ["javascript:alert(1)","https://example.org/path","https://a:b@example.org","http://example.org","https://localhost"]) assert.equal(siteConfig({SITE_URL:url,SITE_INDEXABLE:"true"}).indexable,false,url);
+console.log("Contact handler: 15 cases; indexing: 7 checks. Passed (injected persistence only).");

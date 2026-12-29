@@ -1,0 +1,80 @@
+.shell {
+  min-height: 65vh;
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.signIn {
+  width: min(100%, 30rem);
+  margin-inline: auto;
+}
+
+.panel {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #343b46;
+  border-radius: 1rem;
+  background: #11161e;
+  color: #f3f5f7;
+}
+
+.stack {
+  display: grid;
+  gap: .85rem;
+  justify-items: start;
+}
+
+.stack label {
+  display: grid;
+  gap: .35rem;
+  width: 100%;
+}
+
+.panel input, .panel select, .shell button {
+  min-height: 2.75rem;
+  border-radius: .4rem;
+  border: 1px solid #667788;
+  padding: .5rem .75rem;
+  max-width: 100%;
+  font: inherit;
+}
+
+.panel input, .panel select {
+  background: #0a0e14;
+  color: #f3f5f7;
+}
+
+.shell button {
+  cursor: pointer;
+  background: #b8edff;
+  border-color: transparent;
+  color: #071217;
+  font-weight: 650;
+}
+
+.shell button:focus-visible, .shell input:focus-visible, .shell select:focus-visible {
+  outline: 2px solid #b8edff;
+  outline-offset: 3px;
+}
+
+.shell button:disabled { opacity: .6; cursor: wait; }
+
+.list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
