@@ -63,8 +63,12 @@ The optional browser suite uses Playwright from a temporary installation. Run it
 
     BITFORGE_STUDIO_AUTH_TEST=true STUDIO_PLAYWRIGHT_MODULE=/tmp/studio-check/node_modules/playwright/index.mjs node --env-file-if-exists=.env tools/studio/verify-command-browser.mjs
 
+The environment suite checks a second instance with auth disabled, then pauses Redis and PostgreSQL in turn. It requires loopback connections to disposable Docker containers named bitforge143-qa-redis-N and bitforge143-qa-db-N, each labeled bitforge.studio.qa=14.3 and started with --rm, the relevant data directory as tmpfs, and loopback-only published ports. Export STUDIO_TEST_DISABLED_ORIGIN, STUDIO_TEST_REDIS_CONTAINER and STUDIO_TEST_DB_CONTAINER for the fixtures. The suite verifies the container label, tmpfs and port ownership before pausing either service.
+
+    BITFORGE_STUDIO_AUTH_TEST=true node --env-file-if-exists=.env tools/studio/verify-command-environment.mjs
+
 Run Studio 14.1 live tests on a separate disposable bitforge_test database. The [backend guide](STUDIO-14.1-BACKEND.md) describes that setup. For a local preview, use /studio/login and /studio on the loopback app URL. Studio auth defaults to disabled.
 
 ## Release and rollback
 
-Existing Compose database migration history still requires review before changing that database. The Prisma dependency audit findings remain production blockers. Studio 14.3 requires no database rollback. To take the workspace offline, disable Studio authentication and restart the app. Restore the 14.2 application build to roll back the interface while retaining existing records, assignments and audit history.
+Existing Compose database migration history still requires review before changing that database. The three high-severity npm audit entries in the Prisma tooling dependency chain remain production blockers. Studio 14.3 requires no database rollback. To take the workspace offline, disable Studio authentication and restart the app. Restore the 14.2 application build to roll back the interface while retaining existing records, assignments and audit history.

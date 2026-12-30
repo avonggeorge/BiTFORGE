@@ -24,6 +24,17 @@ const visiblePageErrors = [];
 
 try {
   assert.ok(await db.inquiry.count() > 0, "Run the synthetic Studio API suite first");
+  const publicPage = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  await publicPage.goto(origin.href);
+  assert.equal(await publicPage.locator(".genesis-chapter").count(), 6);
+  const explore = publicPage.getByRole("button", { name: "Explore" });
+  await explore.focus();
+  await publicPage.keyboard.press("Enter");
+  await publicPage.getByRole("dialog").waitFor();
+  await publicPage.keyboard.press("Escape");
+  await publicPage.getByRole("dialog").waitFor({ state: "hidden" });
+  await publicPage.close();
+  console.log("Public homepage chapters and responsive keyboard navigation passed.");
   for (const [index, [role, options]] of Object.entries(roles).entries()) {
     const id = randomUUID();
     const email = randomUUID() + "@example.invalid";
