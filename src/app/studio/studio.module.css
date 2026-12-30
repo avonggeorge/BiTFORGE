@@ -78,3 +78,16 @@
   gap: 1rem;
   justify-content: space-between;
 }
+
+.stack :is(input, select, button) {
+  min-height: 44px;
+  padding: .45rem .7rem;
+  border: 1px solid #405775;
+  border-radius: .4rem;
+  font: inherit;
+  max-width: 100%;
+}
+
+.stack :is(input, select) { background: #0b1525; color: #f1f5f9; }
+.stack button { background: #95defa; color: #081929; font-weight: 680; }
+.stack button:disabled { cursor: wait; opacity: .65; }

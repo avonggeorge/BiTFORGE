@@ -24,9 +24,9 @@ npm run verify:backend
 ```
 Configure .env with local DB/Redis URLs and a unique rate-limit secret. Check /api/ready before enabling intake in a local-only test. An inquiry reference confirms that PostgreSQL saved the inquiry and its notification event. Delivery and replies are separate. If the database was populated using db:push in Studio 14.0, use the checked baseline procedure in docs/STUDIO-14.1-BACKEND.md, not db:push or reset. The same guide describes live integration tests and the optional notification webhook worker; the worker remains off by default. Studio account administration is documented below. Configure an authorized receiver before enabling notification delivery.
 
-## Studio administration (14.2)
+## BiTFORGE Command Centre (Studio 14.3)
 
-Studio administration is disabled by default. After reviewing the additive migration, configure the exact HTTPS origin and a separate authentication secret. Use the local provisioning command to create the first super administrator. See [Studio authentication and access control](docs/STUDIO-14.2-AUTHENTICATION.md) for role permissions, activation, disposable tests, and rollback.
+The Command Centre starts at /studio. Studio authentication is disabled by default. See the [Command Centre guide](docs/STUDIO-14.3-COMMAND-CENTRE.md) for routes, permissions, and verification. After reviewing the additive migration, configure the exact HTTPS origin and a separate authentication secret. Use the local provisioning command to create the first super administrator. See [Studio authentication and access control](docs/STUDIO-14.2-AUTHENTICATION.md) for role permissions, activation, disposable tests, and rollback.
 
 ## Deployment checklist
 - Confirm actual company details, service availability, investor disclosures, and privacy/legal texts. Confirm the official HTTPS domain.

@@ -1,3 +1,4 @@
+import { verifyCommandAccess, verifyEmptyCommand, verifyCommandScopes, verifyRestrictedLanding } from "./verify-command.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -27,7 +28,7 @@ function provision(command, name, role) {
 function request(path, { cookie, method = "GET", body, origin = base.origin, ip = "10.6.0.1" } = {}) {
   return fetch(new URL(path, base), {
     method, redirect: "manual", signal: AbortSignal.timeout(15000),
-    headers: { Origin: origin, "X-Forwarded-For": ip, ...(cookie ? { Cookie: cookie } : {}),
+    headers: { Connection: "close", Origin: origin, "X-Forwarded-For": ip, ...(cookie ? { Cookie: cookie } : {}),
       ...(body ? { "Content-Type": "application/json" } : {}) },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
@@ -60,7 +61,7 @@ const seed = (name, assignedToId) => db.inquiry.create({
 try {
   assert.equal(await db.user.count(), 0);
   assert.equal(await db.inquiry.count(), 0);
-  assert.equal((await request("/studio")).status, 307);
+  await verifyCommandAccess(request);
   assert.equal((await request(inquiries)).status, 401);
   assert.equal((await request("/api/auth/sign-up/email", {
     method: "POST", body: { email: email("public"), password, name: "Public" },
@@ -76,6 +77,7 @@ try {
   assert.equal((await signIn("super", { origin: "https://example.invalid" })).status, 403);
   assert.notEqual((await signIn("admin")).status, 200, "An inactive account cannot sign in");
   const superCookie = await session("super");
+  await verifyEmptyCommand(request, superCookie);
   const users = Object.fromEntries((await db.user.findMany()).map(user => [user.name, user.id]));
   for (const [name, id] of Object.entries(users)) {
     if (name !== "super") assert.equal((await patch(accountPath(id), superCookie, { active: true })).status, 200);
@@ -99,9 +101,11 @@ try {
   assert.equal((await patch(inquiries + "/" + unassigned.id, admin, { assignedToId: users["support-a"] })).status, 200);
   const all = await (await request(inquiries, { cookie: admin })).json();
   assert.equal(all.inquiries.length, 3);
+  await verifyCommandScopes({ request, db, admin, superCookie, support });
 
   for (const name of ["editor", "engineer", "client"]) {
     const cookie = await session(name);
+    await verifyRestrictedLanding(request, cookie);
     const page = await request("/studio", { cookie });
     assert.equal(page.status, 200);
     assert.ok(!(await page.text()).includes("Synthetic Studio RBAC inquiry."), "Inquiry details must stay out of the page payload");
@@ -135,7 +139,7 @@ try {
     assert.ok(events.has(action), action);
   }
 
-  console.log("Studio live checks passed: bootstrap, six roles, ownership and origin checks, login throttling, logout, expiry, deactivation, and audit events.");
+  console.log("Studio live checks passed: bootstrap, six roles, ownership and origin checks, login throttling, logout, expiry, deactivation, scoped aggregates, private responses, forbidden routes, empty statistics, and sanitized audit events.");
 } finally {
   await db.$disconnect();
 }
